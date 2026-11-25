@@ -182,7 +182,7 @@ it('blocks a Togo-only product abroad even when the form is bypassed', function 
 });
 
 it('charges the product total plus the country fee when paying online', function () {
-    config(['store.online_payments_enabled' => true, 'services.paygate.mode' => 'demo']);
+    config(['store.online_payments_enabled' => true, 'services.payments.gateway' => 'demo']);
     DeliveryCountry::factory()->create(['country_code' => 'BJ', 'fee' => 8000]);
     $product = Product::factory()->international()->priced(45000)->create();
     app(Cart::class)->add($product->variants->first());

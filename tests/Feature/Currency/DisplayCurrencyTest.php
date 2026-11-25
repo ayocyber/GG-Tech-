@@ -108,7 +108,7 @@ it('uses the manual rate staff entered over the automatic one', function () {
 
 it('shows the amount charged in FCFA at checkout and still charges FCFA', function () {
     Mail::fake();
-    config(['store.online_payments_enabled' => true, 'services.paygate.mode' => 'demo']);
+    config(['store.online_payments_enabled' => true, 'services.payments.gateway' => 'demo']);
     session([DisplayCurrency::SessionKey => 'EUR']);
     $product = Product::factory()->priced(45000)->create();
     app(Cart::class)->add($product->variants->first());

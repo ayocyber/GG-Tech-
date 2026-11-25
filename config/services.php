@@ -19,9 +19,18 @@ return [
     ],
 
     /*
-    | PayGate Global (Flooz / T-Money). "demo" uses a fake payment page on this
-    | site so checkout can be tested without real money; "live" sends customers
-    | to PayGate with the API key from the merchant dashboard.
+    | The gateway new payments use until staff choose one under Settings >
+    | Payments: "fedapay" (default), "paygate", or "demo" (a fake payment page
+    | on this site, no money moves).
+    */
+    'payments' => [
+        'gateway' => env('PAYMENT_GATEWAY', 'fedapay'),
+    ],
+
+    /*
+    | PayGate Global (Flooz / T-Money). PAYGATE_MODE is no longer used to pick
+    | the gateway: it only told the 2026-11-25 migration which gateway older
+    | online orders went through.
     */
     'paygate' => [
         'mode' => env('PAYGATE_MODE', 'demo'),

@@ -11,7 +11,7 @@ use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
 
 beforeEach(function () {
-    config(['store.online_payments_enabled' => true, 'services.paygate.mode' => 'demo']);
+    config(['store.online_payments_enabled' => true, 'services.payments.gateway' => 'demo']);
     Mail::fake();
 });
 

@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 
 beforeEach(function () {
-    config(['services.paygate.mode' => 'live', 'services.paygate.api_key' => 'secret-key']);
+    config(['services.payments.gateway' => 'paygate', 'services.paygate.api_key' => 'secret-key']);
     Mail::fake();
 });
 

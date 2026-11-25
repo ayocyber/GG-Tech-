@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
 
 beforeEach(function () {
-    config(['services.paygate.mode' => 'demo', 'store.online_payments_enabled' => true]);
+    config(['services.payments.gateway' => 'demo', 'store.online_payments_enabled' => true]);
     Mail::fake();
 });
 
@@ -121,7 +121,7 @@ it('rejects payment links with a wrong key', function (string $routeName, string
 ]);
 
 it('has no demo page in live mode', function () {
-    config(['services.paygate.mode' => 'live', 'services.paygate.api_key' => 'test-key']);
+    config(['services.payments.gateway' => 'paygate', 'services.paygate.api_key' => 'test-key']);
     $order = demoOrder();
 
     $this->post(route('payments.demo.complete', ['order' => $order, 'key' => $order->paymentKey()]), ['outcome' => 'paid', 'network' => 'FLOOZ'])

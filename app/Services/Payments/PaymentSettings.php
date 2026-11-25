@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Log;
 
 /**
  * Online payment settings chosen in the admin. Until staff save them, the .env values apply
- * (STORE_ONLINE_PAYMENTS, PAYGATE_MODE, PAYGATE_API_KEY, FEDAPAY_*). API keys are stored encrypted.
+ * (STORE_ONLINE_PAYMENTS, PAYMENT_GATEWAY, PAYGATE_API_KEY, FEDAPAY_*). API keys are stored encrypted.
  */
 class PaymentSettings
 {
@@ -31,11 +31,14 @@ class PaymentSettings
         return $this->onlinePaymentsEnabled() && $this->isConfigured($this->activeProvider());
     }
 
+    /**
+     * The admin choice, else PAYMENT_GATEWAY, else FedaPay.
+     */
     public function activeProvider(): PaymentProvider
     {
-        $chosen = PaymentProvider::tryFrom((string) Setting::value('payments.provider'));
-
-        return $chosen ?? (config('services.paygate.mode') === 'live' ? PaymentProvider::PayGate : PaymentProvider::Demo);
+        return PaymentProvider::tryFrom((string) Setting::value('payments.provider'))
+            ?? PaymentProvider::tryFrom((string) config('services.payments.gateway'))
+            ?? PaymentProvider::FedaPay;
     }
 
     public function isConfigured(PaymentProvider $provider): bool
