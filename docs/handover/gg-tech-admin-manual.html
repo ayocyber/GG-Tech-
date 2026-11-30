@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GG-TECH Admin Manual</title>
+<style>
+    @page {
+        size: A4;
+        margin: 16mm 15mm 18mm 15mm;
+    }
+
+    :root {
+        --navy: #141b4d;
+        --navy-2: #222c6e;
+        --red: #d7262e;
+        --red-soft: #fdecec;
+        --ink: #161a2e;
+        --text: #353a50;
+        --muted: #6b7088;
+        --line: #e6e8f0;
+        --paper: #ffffff;
+        --tint: #f6f7fb;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: #eceef4; }
+    body {
+        margin: 0 auto;
+        max-width: 210mm;
+        background: var(--paper);
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-size: 10pt;
+        line-height: 1.55;
+        color: var(--text);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    @media screen {
+        body { padding: 28px 34px 60px; box-shadow: 0 0 0 1px var(--line), 0 10px 40px rgba(20,27,77,.08); }
+    }
+    @media screen and (max-width: 640px) {
+        body { padding: 16px; }
+        .cover-meta, .grid-2, .tiles { grid-template-columns: 1fr !important; }
+        .cover-title { font-size: 26pt !important; }
+    }
+    @media print { html { background: #fff; } body { max-width: none; } }
+
+    .page-break { break-after: page; page-break-after: always; }
+    .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+
+    h1, h2, h3, h4 { color: var(--ink); line-height: 1.25; margin-top: 0; break-after: avoid; page-break-after: avoid; }
+    h2 {
+        font-size: 17pt; font-weight: 800; margin: 0 0 4pt;
+        display: flex; align-items: baseline; gap: 10pt;
+    }
+    h2 .num {
+        font-size: 9pt; font-weight: 800; letter-spacing: 1.2pt; color: #fff;
+        background: var(--navy); border-radius: 4pt; padding: 3pt 7pt; position: relative; top: -2pt;
+    }
+    .section-lead { color: var(--muted); font-size: 10.5pt; margin: 0 0 12pt; padding-bottom: 10pt; border-bottom: 2pt solid var(--line); }
+    h3 { font-size: 12pt; font-weight: 700; color: var(--navy); margin: 16pt 0 6pt; }
+    h3::before { content: ""; display: inline-block; width: 4pt; height: 11pt; background: var(--red); border-radius: 2pt; margin-right: 7pt; position: relative; top: 1pt; }
+    h4 { font-size: 10.5pt; margin: 10pt 0 4pt; }
+    p { margin: 0 0 8pt; }
+    ul, ol { margin: 0 0 8pt; padding-left: 17pt; }
+    li { margin-bottom: 3pt; }
+    strong { color: var(--ink); }
+    code, .kbd {
+        font-family: Consolas, 'Cascadia Mono', Menlo, monospace; font-size: 8.8pt;
+        background: var(--tint); border: 1px solid var(--line); border-radius: 3pt; padding: 0 4pt; color: var(--navy);
+        overflow-wrap: anywhere;
+    }
+    .ui { font-weight: 700; color: var(--navy); }
+
+    /* Cover */
+    .cover {
+        min-height: 255mm; display: flex; flex-direction: column; justify-content: space-between;
+        border-radius: 8pt; overflow: hidden; border: 1px solid var(--line);
+    }
+    .cover-top {
+        background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 70%, #3a1838 100%);
+        color: #fff; padding: 34pt 30pt 28pt; position: relative;
+    }
+    .cover-top::after {
+        content: ""; position: absolute; right: -60pt; top: -60pt; width: 240pt; height: 240pt; border-radius: 50%;
+        border: 14pt solid rgba(215,38,46,.35);
+    }
+    .badge {
+        display: inline-block; font-size: 8pt; font-weight: 800; letter-spacing: 1.6pt; text-transform: uppercase;
+        border: 1px solid rgba(255,255,255,.35); border-radius: 20pt; padding: 4pt 11pt; margin-bottom: 18pt;
+    }
+    .badge::before { content: "\25CF"; color: var(--red); margin-right: 6pt; }
+    .cover-title { font-size: 34pt; font-weight: 900; line-height: 1.08; margin: 0 0 10pt; color: #fff; letter-spacing: -.5pt; }
+    .cover-sub { font-size: 12pt; color: #cfd3ea; max-width: 420pt; margin: 0; }
+    .cover-shot { padding: 18pt 30pt 0; background: var(--tint); }
+    .cover-shot img { width: 100%; border-radius: 6pt 6pt 0 0; display: block; box-shadow: 0 -2px 18px rgba(20,27,77,.18); }
+    .cover-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12pt; padding: 18pt 30pt; border-top: 1px solid var(--line); }
+    .meta-label { font-size: 7.5pt; letter-spacing: 1pt; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+    .meta-value { font-size: 10pt; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+    .cover-foot { padding: 10pt 30pt 16pt; font-size: 8.5pt; color: var(--muted); display: flex; justify-content: space-between; gap: 10pt; flex-wrap: wrap; }
+
+    /* TOC */
+    .toc { list-style: none; padding: 0; margin: 10pt 0 0; counter-reset: toc; }
+    .toc li { display: flex; align-items: baseline; gap: 8pt; padding: 7pt 0; border-bottom: 1px dashed var(--line); margin: 0; }
+    .toc .n { font-weight: 800; color: var(--red); width: 22pt; flex: none; }
+    .toc a { color: var(--ink); font-weight: 600; text-decoration: none; }
+    .toc .d { color: var(--muted); font-size: 9pt; margin-left: auto; text-align: right; }
+
+    /* Callouts */
+    .callout { border-radius: 6pt; padding: 9pt 12pt; margin: 10pt 0; font-size: 9.5pt; border: 1px solid; }
+    .callout strong { display: block; margin-bottom: 2pt; }
+    .info { background: #eef3ff; border-color: #cfdcff; color: #1d3a8a; }
+    .info strong { color: #1d3a8a; }
+    .ok { background: #ecf8f1; border-color: #c2e9d3; color: #15603a; }
+    .ok strong { color: #15603a; }
+    .warn { background: #fff7e8; border-color: #ffe0a6; color: #7c5200; }
+    .warn strong { color: #7c5200; }
+    .danger { background: var(--red-soft); border-color: #f7c6c8; color: #9b1a20; }
+    .danger strong { color: #9b1a20; }
+
+    /* Figures */
+    figure { margin: 10pt 0 14pt; break-inside: avoid; page-break-inside: avoid; }
+    figure img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 6pt; box-shadow: 0 3px 14px rgba(20,27,77,.08); }
+    figure.tall img { max-height: 205mm; object-fit: contain; object-position: top; background: var(--tint); }
+    figcaption { font-size: 8.5pt; color: var(--muted); margin-top: 5pt; }
+    figcaption b { color: var(--navy); }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; margin: 8pt 0 12pt; font-size: 9pt; break-inside: avoid; }
+    th { text-align: left; background: var(--navy); color: #fff; font-size: 8pt; letter-spacing: .6pt; text-transform: uppercase; padding: 6pt 8pt; }
+    th:first-child { border-radius: 5pt 0 0 0; } th:last-child { border-radius: 0 5pt 0 0; }
+    td { padding: 6pt 8pt; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tr:nth-child(even) td { background: #fafbfd; }
+
+    .pill { display: inline-block; font-size: 8pt; font-weight: 700; border-radius: 4pt; padding: 1pt 6pt; border: 1px solid; white-space: nowrap; }
+    .p-blue { color: #1d4ed8; background: #eff4ff; border-color: #c8d7fb; }
+    .p-indigo { color: #4338ca; background: #eef0ff; border-color: #d0d3fb; }
+    .p-amber { color: #b45309; background: #fff7e6; border-color: #fbd9a0; }
+    .p-green { color: #15803d; background: #ecfaf1; border-color: #bfe8cf; }
+    .p-gray { color: #4b5563; background: #f4f5f7; border-color: #dcdfe5; }
+    .p-red { color: #b91c1c; background: #fdeeee; border-color: #f6c7c7; }
+
+    /* Steps */
+    .steps { counter-reset: step; margin: 8pt 0 12pt; }
+    .step { display: flex; gap: 10pt; padding: 8pt 10pt; border: 1px solid var(--line); border-radius: 6pt; margin-bottom: 6pt; background: #fff; break-inside: avoid; }
+    .step::before {
+        counter-increment: step; content: counter(step);
+        flex: none; width: 20pt; height: 20pt; border-radius: 50%; background: var(--red); color: #fff;
+        font-weight: 800; font-size: 9pt; display: flex; align-items: center; justify-content: center;
+    }
+    .step div { flex: 1; }
+    .step b { color: var(--ink); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+    .card { border: 1px solid var(--line); border-radius: 6pt; padding: 10pt 12pt; background: #fff; break-inside: avoid; }
+    .card h4 { margin-top: 0; color: var(--navy); }
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin: 8pt 0 12pt; }
+    .tile { background: var(--tint); border-radius: 6pt; padding: 9pt 10pt; border-left: 3pt solid var(--red); break-inside: avoid; }
+    .tile b { display: block; color: var(--ink); font-size: 9.5pt; }
+    .tile span { font-size: 8.8pt; color: var(--muted); }
+
+    .check { list-style: none; padding-left: 0; }
+    .check li { padding-left: 20pt; position: relative; }
+    .check li::before { content: ""; position: absolute; left: 0; top: 2pt; width: 10pt; height: 10pt; border: 1.5px solid var(--navy); border-radius: 2pt; }
+
+    .faq dt { font-weight: 700; color: var(--ink); margin-top: 9pt; }
+    .faq dd { margin: 2pt 0 0; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="cover page-break">
+    <div class="cover-top">
+        <div class="badge">Handover · Admin handbook</div>
+        <h1 class="cover-title">GG-TECH Store<br>Admin Manual</h1>
+        <p class="cover-sub">How to run the GG-TECH online store day to day: orders, quotes, products, delivery, exchange rates, store settings and online payments.</p>
+    </div>
+    <div class="cover-shot"><img src="img/20-storefront.jpg" alt="The GG-TECH storefront home page"></div>
+    <div class="cover-meta">
+        <div><div class="meta-label">Client</div><div class="meta-value">Great God Technology, Lomé</div></div>
+        <div><div class="meta-label">Website</div><div class="meta-value">ggtechstore.com</div></div>
+        <div><div class="meta-label">Admin panel</div><div class="meta-value">ggtechstore.com/admin</div></div>
+        <div><div class="meta-label">Version</div><div class="meta-value">1.0 · 30 November 2026</div></div>
+    </div>
+    <div class="cover-foot">
+        <span>Prepared by ImpactDev for the GG-TECH team</span>
+        <span>Screenshots show sample data, not real customers</span>
+    </div>
+</section>
+
+<!-- ============ CONTENTS ============ -->
+<section class="page-break">
+    <h2>Contents</h2>
+    <p class="section-lead">Read sections 1 to 3 first. They cover everything needed to process orders from day one. The rest is reference for when you need it.</p>
+    <ol class="toc">
+        <li><span class="n">01</span><a href="#s1">Signing in and finding your way</a><span class="d">Login, menu, language, sign out</span></li>
+        <li><span class="n">02</span><a href="#s2">The dashboard</a><span class="d">What each number means</span></li>
+        <li><span class="n">03</span><a href="#s3">Orders</a><span class="d">Statuses, daily workflow, WhatsApp</span></li>
+        <li><span class="n">04</span><a href="#s4">Quote requests</a><span class="d">Business and reseller quotes</span></li>
+        <li><span class="n">05</span><a href="#s5">Products</a><span class="d">Adding, editing, prices, publishing</span></li>
+        <li><span class="n">06</span><a href="#s6">Categories and brands</a><span class="d">Organising the catalogue</span></li>
+        <li><span class="n">07</span><a href="#s7">Delivery zones and international delivery</a><span class="d">Fees inside and outside Togo</span></li>
+        <li><span class="n">08</span><a href="#s8">Exchange rates</a><span class="d">FCFA, EUR and USD prices</span></li>
+        <li><span class="n">09</span><a href="#s9">Store settings</a><span class="d">Contacts, two shops, watermark</span></li>
+        <li><span class="n">10</span><a href="#s10">Online payments (FedaPay)</a><span class="d">Keys, webhook, testing</span></li>
+        <li><span class="n">11</span><a href="#s11">Routines and checklists</a><span class="d">Daily, weekly, first week</span></li>
+        <li><span class="n">12</span><a href="#s12">Questions and troubleshooting</a><span class="d">Common situations</span></li>
+        <li><span class="n">13</span><a href="#s13">Support and technical reference</a><span class="d">For the developer or IT</span></li>
+    </ol>
+
+    <div class="callout info" style="margin-top:18pt">
+        <strong>How the store works in one paragraph</strong>
+        Customers browse the catalogue in French or English and see prices in FCFA, euros or dollars. They order online (or on WhatsApp), choose in-store pickup, delivery in Togo or international delivery, and pay at pickup, on delivery, or online with FedaPay. Every order lands in the admin panel, where your team confirms it, prepares it and marks it delivered. Payment is always charged in FCFA.
+    </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+    <h2><span class="num">01</span>Signing in and finding your way</h2>
+    <p class="section-lead">The admin panel is a private area of the website for GG-TECH staff only.</p>
+
+    <h3>1.1 Signing in</h3>
+    <div class="steps">
+        <div class="step"><div>Open <code>https://ggtechstore.com/admin</code> in Chrome, Edge, Safari or Firefox, on a computer or phone.</div></div>
+        <div class="step"><div>Enter the <b>email address</b> and <b>password</b> of your staff account. Tick <span class="ui">Remember me</span> only on a computer that nobody else uses.</div></div>
+        <div class="step"><div>Click <span class="ui">Sign in</span>. You land on the <b>Dashboard</b>.</div></div>
+    </div>
+    <figure>
+        <img src="img/01-login.jpg" alt="Admin sign-in page">
+        <figcaption><b>Figure 1.</b> The sign-in page at ggtechstore.com/admin.</figcaption>
+    </figure>
+
+    <div class="callout danger avoid-break">
+        <strong>Keep the admin password private</strong>
+        Anyone with this password can change prices, see customer details and change the payment settings. Never send it on WhatsApp groups or by email. There is no "change my password" button in the panel yet: to change it, contact support (section 13) and it is done in a few minutes.
+    </div>
+
+    <h3>1.2 The menu</h3>
+    <p>The menu on the left is grouped into three parts. Numbers next to an item show what needs attention.</p>
+    <table>
+        <tr><th style="width:24%">Group</th><th style="width:30%">Menu item</th><th>What it is for</th></tr>
+        <tr><td rowspan="2"><b>Sales</b> <span style="color:var(--muted)">(Ventes)</span></td><td>Orders</td><td>Customer orders. The red number is new orders still to confirm.</td></tr>
+        <tr><td>Quote Requests</td><td>Quote requests from companies and resellers. The number is new requests.</td></tr>
+        <tr><td rowspan="3"><b>Catalogue</b></td><td>Products</td><td>All products, prices, photos. The number is products marked "Needs review".</td></tr>
+        <tr><td>Categories</td><td>Shop sections such as Original toners, Printers, Networking.</td></tr>
+        <tr><td>Brands</td><td>HP, Canon, Epson and so on.</td></tr>
+        <tr><td rowspan="5"><b>Settings</b> <span style="color:var(--muted)">(Paramètres)</span></td><td>International delivery</td><td>Countries you deliver to outside Togo, with their fees.</td></tr>
+        <tr><td>Delivery Zones</td><td>Delivery areas in Togo, with their fees and times.</td></tr>
+        <tr><td>Store settings</td><td>Phone, WhatsApp, email, the two shops, photo watermark.</td></tr>
+        <tr><td>Exchange rates</td><td>EUR and USD rates used to show converted prices.</td></tr>
+        <tr><td>Payments</td><td>Online payment on or off, and the FedaPay keys.</td></tr>
+    </table>
+
+    <h3>1.3 Language, light or dark mode, and signing out</h3>
+    <p>Click the round initials button at the top right. From there you can:</p>
+    <ul>
+        <li><b>Switch the admin to French or English</b> (<span class="ui">Français</span> / <span class="ui">English</span>). This only changes the admin panel for you, not the public website.</li>
+        <li>Choose a <b>light, dark or automatic</b> theme (sun, moon and screen icons).</li>
+        <li><span class="ui">Sign out</span>. Always sign out on a shared computer.</li>
+    </ul>
+    <figure>
+        <img src="img/19-user-menu.jpg" alt="User menu with language and sign out">
+        <figcaption><b>Figure 2.</b> The user menu, top right: theme, language switch and sign out. This manual uses the English labels.</figcaption>
+    </figure>
+    <p>The <span class="ui">Search</span> box at the top jumps straight to an order or quote by its number, such as <code>GG-1041</code> or <code>Q-2010</code>. To find an order by customer name or phone, use the search box on the Orders page instead.</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2" class="page-break" style="break-before:page">
+    <h2><span class="num">02</span>The dashboard</h2>
+    <p class="section-lead">The first page after signing in. It tells you at a glance what needs doing today.</p>
+    <figure>
+        <img src="img/02-dashboard.jpg" alt="Admin dashboard">
+        <figcaption><b>Figure 3.</b> The dashboard. Numbers here are sample data.</figcaption>
+    </figure>
+    <table>
+        <tr><th style="width:26%">Tile</th><th>Meaning</th><th style="width:30%">What to do</th></tr>
+        <tr><td><b>Products on the site</b></td><td>Products customers can see. The line below counts drafts that are hidden.</td><td>Nothing, unless a product should be visible but is still a draft.</td></tr>
+        <tr><td><b>Orders to process</b></td><td>Orders with status <span class="pill p-blue">New</span> that nobody has confirmed yet.</td><td>Open Orders and confirm them. Aim for zero by the end of each day.</td></tr>
+        <tr><td><b>Sales this month</b></td><td>Total value of this month's orders, in FCFA, with the number of orders.</td><td>For information.</td></tr>
+        <tr><td><b>Pending quotes</b></td><td>Quote requests with status New.</td><td>Open Quote Requests and reply.</td></tr>
+        <tr><td><b>Products to review</b></td><td>Products marked "Needs review" (model, price or specs to confirm). The line below counts products without a photo.</td><td>Work through them when time allows (section 5.5).</td></tr>
+    </table>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3" style="break-before:page">
+    <h2><span class="num">03</span>Orders</h2>
+    <p class="section-lead">The most important part of the panel. Every order from the website appears here the moment the customer places it, and GG-TECH also receives an email.</p>
+
+    <h3>3.1 The orders list</h3>
+    <figure>
+        <img src="img/03-orders.jpg" alt="Orders list">
+        <figcaption><b>Figure 4.</b> Orders, newest first. Each row shows the order number, date, customer and phone, total, method, status and payment.</figcaption>
+    </figure>
+    <ul>
+        <li><b>Search</b>: type an order number, customer name or phone number.</li>
+        <li><b>Filter</b> (funnel icon): show only one status, one payment state or one delivery method. Useful filter: <span class="pill p-blue">New</span> to see what still needs confirming.</li>
+        <li><b>Sort</b>: click <span class="ui">Date</span> or <span class="ui">Total</span> in the header.</li>
+        <li>"<b>+ delivery to be confirmed</b>" under a total means the customer chose a delivery zone without a fixed fee, or a heavy item. You must set the fee (3.5).</li>
+    </ul>
+
+    <h3>3.2 Order statuses</h3>
+    <p>Each order moves through these steps. You change the status yourself as the work progresses.</p>
+    <table>
+        <tr><th style="width:18%">Status</th><th>Meaning</th><th style="width:36%">Who does what</th></tr>
+        <tr><td><span class="pill p-blue">New</span></td><td>Just placed by the customer. Nobody has checked it yet.</td><td>Check stock and details, contact the customer if needed, then set <b>Confirmed</b>.</td></tr>
+        <tr><td><span class="pill p-indigo">Confirmed</span></td><td>Stock checked and the customer has agreed (price, delivery fee, time).</td><td>Prepare and pack the items.</td></tr>
+        <tr><td><span class="pill p-amber">Ready</span></td><td>Packed. Waiting for pickup at the shop, or for the delivery rider.</td><td>Hand over to the customer or the rider.</td></tr>
+        <tr><td><span class="pill p-green">Delivered</span></td><td>The customer has the goods (and has paid, if paying on delivery or pickup).</td><td>Nothing more. The order is finished.</td></tr>
+        <tr><td><span class="pill p-gray">Cancelled</span></td><td>The order will not go ahead (customer cancelled, item unavailable, no answer).</td><td>Tell the customer. If they paid online, arrange the refund in FedaPay.</td></tr>
+    </table>
+
+    <h3>3.3 Payment states</h3>
+    <table>
+        <tr><th style="width:26%">Shown as</th><th>Meaning</th></tr>
+        <tr><td><span class="pill p-gray">On delivery / pickup</span></td><td>The customer will pay in cash or mobile money when they collect or receive the order. Collect the money before marking <b>Delivered</b>.</td></tr>
+        <tr><td><span class="pill p-amber">Awaiting payment</span></td><td>The customer chose to pay online but has not finished paying yet. Do not prepare the order until it shows <b>Paid online</b>, unless you agree otherwise with the customer.</td></tr>
+        <tr><td><span class="pill p-green">Paid online</span></td><td>FedaPay confirmed the payment. The money is in the GG-TECH FedaPay account.</td></tr>
+        <tr><td><span class="pill p-red">Payment expired</span> / <span class="pill p-red">Payment cancelled</span></td><td>The online payment was abandoned or refused. No money was taken. Contact the customer: they can order again or pay on delivery.</td></tr>
+    </table>
+    <div class="callout ok avoid-break">
+        <strong>Paid online is set automatically</strong>
+        You never need to mark an online payment as paid yourself. FedaPay tells the website when the payment succeeds, and the order updates on its own.
+    </div>
+
+    <h3>3.4 Opening an order</h3>
+    <p>Click a row (or the eye icon, <span class="ui">View</span>) to open the full order.</p>
+    <figure>
+        <img src="img/04-order-view.jpg" alt="Order details page">
+        <figcaption><b>Figure 5.</b> An order. Left: items, totals and delivery details. Right: status, payment, date received and the customer's contacts.</figcaption>
+    </figure>
+    <ul>
+        <li><span class="ui">Message the customer on WhatsApp</span> (green button) opens WhatsApp with the customer's number and a message about this order ready to send. This is the fastest way to confirm an order.</li>
+        <li><span class="ui">Update</span> opens the order follow-up form (next section).</li>
+        <li><b>Customer instructions</b> and <b>Landmark</b> show what the customer wrote to help the rider find them.</li>
+        <li><b>Language</b> tells you whether the customer used the French or English site, so you can reply in the same language.</li>
+    </ul>
+
+    <h3>3.5 Updating an order</h3>
+    <figure>
+        <img src="img/05-order-edit.jpg" alt="Order update form">
+        <figcaption><b>Figure 6.</b> The follow-up form: status, payment and delivery fee.</figcaption>
+    </figure>
+    <ul>
+        <li><b>Status</b>: move the order along (New, Confirmed, Ready, Delivered, or Cancelled).</li>
+        <li><b>Payment</b>: how the customer is paying. Change it if they switch, for example from cash on delivery to mobile money at pickup.</li>
+        <li><b>Delivery fee</b>: leave empty until you know the fee. Once you enter it, the order total is recalculated automatically. Agree the fee with the customer first.</li>
+    </ul>
+    <p>Click <span class="ui">Save changes</span>.</p>
+
+    <h3>3.6 The daily order routine</h3>
+    <div class="steps">
+        <div class="step"><div><b>Morning and after lunch:</b> open <span class="ui">Orders</span> and filter on <span class="pill p-blue">New</span>.</div></div>
+        <div class="step"><div><b>For each new order:</b> check the items are in stock and the address makes sense. For online payments, check it shows <span class="pill p-green">Paid online</span>.</div></div>
+        <div class="step"><div><b>Contact the customer</b> with <span class="ui">Message the customer on WhatsApp</span>: confirm the items, the delivery fee if "to be confirmed", and the time.</div></div>
+        <div class="step"><div><b>Update</b> the order: enter the delivery fee if needed and set status <span class="pill p-indigo">Confirmed</span>.</div></div>
+        <div class="step"><div><b>Pack</b> the items, then set <span class="pill p-amber">Ready</span>. For pickup orders, message the customer that it is ready, with the shop address.</div></div>
+        <div class="step"><div><b>After handover</b> (and payment collected, if not paid online), set <span class="pill p-green">Delivered</span>.</div></div>
+    </div>
+    <div class="callout warn avoid-break">
+        <strong>Two shops</strong>
+        Pickup orders show which shop the customer chose (Head office or the second shop). Check the <b>Pickup shop</b> line before telling the customer where to come.
+    </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4" style="break-before:page">
+    <h2><span class="num">04</span>Quote requests</h2>
+    <p class="section-lead">Companies, schools and resellers can ask for a quote for larger quantities through "Devis entreprise" on the website, instead of ordering directly.</p>
+    <figure>
+        <img src="img/06-quotes.jpg" alt="Quote requests list">
+        <figcaption><b>Figure 7.</b> Quote requests: number, date, company and contact, number of items, date needed and status.</figcaption>
+    </figure>
+    <figure>
+        <img src="img/07-quote-view.jpg" alt="Quote request details">
+        <figcaption><b>Figure 8.</b> A quote request with the items and quantities asked for and the contact details.</figcaption>
+    </figure>
+    <table>
+        <tr><th style="width:20%">Status</th><th>When to use it</th></tr>
+        <tr><td><span class="pill p-blue">New</span></td><td>Just received. Reply within one working day.</td></tr>
+        <tr><td><span class="pill p-amber">Quote sent</span></td><td>You have sent prices to the company (by email or WhatsApp).</td></tr>
+        <tr><td><span class="pill p-green">Accepted</span></td><td>The company agreed. Arrange delivery and invoicing as usual.</td></tr>
+        <tr><td><span class="pill p-gray">Declined</span></td><td>The company did not go ahead.</td></tr>
+    </table>
+    <p>The quote itself (prices, invoice) is prepared outside the website, as you do today. The admin panel keeps track of who asked for what and where each request stands. Watch the <b>Needed by</b> date to prioritise.</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5" style="break-before:page">
+    <h2><span class="num">05</span>Products</h2>
+    <p class="section-lead">The catalogue: every product, its options, prices, stock and how it appears in the shop.</p>
+
+    <h3>5.1 The products list</h3>
+    <figure>
+        <img src="img/08-products.jpg" alt="Products list">
+        <figcaption><b>Figure 9.</b> Products. Search by name or model, filter by category, brand or status, and open a product to edit it.</figcaption>
+    </figure>
+
+    <h3>5.2 Editing a product</h3>
+    <figure class="tall">
+        <img src="img/09-product-edit.jpg" alt="Product edit form">
+        <figcaption><b>Figure 10.</b> The product form. Main details on the left, publishing and selling options on the right.</figcaption>
+    </figure>
+
+    <h4>Product details (left)</h4>
+    <ul>
+        <li><b>Français / English tabs</b>: name, short summary and full description in each language. French is required. If the English name is empty, the French name is used on the English site.</li>
+        <li><b>Model / reference</b>: the manufacturer's reference, for example <code>C-EXV 11</code> or <code>HP 26A</code>. Customers search by it.</li>
+        <li><b>URL (slug)</b>: the product's web address. Created automatically. Do not change it once the product is live, or links shared on WhatsApp will stop working.</li>
+        <li><b>Compatible printers</b>: for toners and cartridges, list the printer models they fit.</li>
+    </ul>
+
+    <h4>Options and prices</h4>
+    <p>A product has one or more <b>options</b>, each with its own price, such as a cabinet in 6U, 9U and 12U, or one toner in Original and Compatible.</p>
+    <ul>
+        <li><b>Option (French / English)</b>: the option name. Leave empty if the product has only one version.</li>
+        <li><b>Item code</b>: your internal stock code (optional).</li>
+        <li><b>Price (FCFA)</b>: always enter prices in FCFA. EUR and USD are calculated automatically.</li>
+        <li><b>In stock</b>: turn off when an option is sold out. Customers can still see it but cannot buy it.</li>
+        <li><span class="ui">Add an option</span> adds another one. Drag the arrows to change the order; the bin icon deletes an option.</li>
+    </ul>
+
+    <h4>Publishing, organisation and selling (right)</h4>
+    <table>
+        <tr><th style="width:26%">Field</th><th>What it does</th></tr>
+        <tr><td><b>Status</b></td><td><span class="pill p-gray">Draft</span> = hidden from the website. <span class="pill p-green">Published</span> = visible to customers.</td></tr>
+        <tr><td><b>Needs review</b></td><td>A reminder for your team that something (model, price, specs) still has to be checked. Customers do not see it. Turn it off once checked.</td></tr>
+        <tr><td><b>Toner type</b></td><td>For toners only: <b>Original</b> (made by the printer brand) or <b>Premium compatible</b> (third-party, cheaper). Moves the product into the matching toner section and shows a badge.</td></tr>
+        <tr><td><b>Category / Brand</b></td><td>Where the product appears in the shop. Use the <b>+</b> next to Brand to create a new brand on the spot.</td></tr>
+        <tr><td><b>Price on request</b></td><td>Hides the price and shows "Ask for the price on WhatsApp" instead.</td></tr>
+        <tr><td><b>Premium selection</b></td><td>Shows the product on the home page. Keep it to a handful of products.</td></tr>
+        <tr><td><b>Heavy item</b></td><td>The delivery fee is confirmed by your team rather than charged automatically. Use for printers, copiers, UPS units.</td></tr>
+        <tr><td><b>Availability</b></td><td><b>Togo only</b> or <b>International</b>. Only International products can be ordered for delivery abroad.</td></tr>
+    </table>
+    <p>Click <span class="ui">Save changes</span> at the bottom. The <span class="ui">View</span> button at the top opens the product on the live website so you can check it.</p>
+
+    <h3>5.3 Adding a new product</h3>
+    <div class="steps">
+        <div class="step"><div>In <span class="ui">Products</span>, click <span class="ui">New product</span> (top right).</div></div>
+        <div class="step"><div>Fill in the <b>French name</b>, a short summary, the model and the category and brand.</div></div>
+        <div class="step"><div>Add at least one <b>option with its FCFA price</b>, and set <b>In stock</b>.</div></div>
+        <div class="step"><div>Leave <b>Status</b> on <b>Draft</b> while you check it, then switch to <b>Published</b> and save.</div></div>
+    </div>
+    <figure class="tall">
+        <img src="img/10-product-create.jpg" alt="New product form">
+        <figcaption><b>Figure 11.</b> The new product form is the same as the edit form, empty.</figcaption>
+    </figure>
+
+    <h3>5.4 Product photos</h3>
+    <p>Photos are cropped square and get the GG-TECH watermark automatically. The first photo is the cover; drag photos to change the order. <span class="ui">Add several photos</span> at the top of a product uploads many at once.</p>
+    <div class="callout warn avoid-break">
+        <strong>Photo uploads are switched off for now</strong>
+        On the current server, photo uploads from the admin are turned off, because photos added this way would be lost on the next website update. Until permanent photo storage is set up, send new photos to support and they are added for you. When uploads are turned on, the <b>Photos</b> section and the <span class="ui">Add several photos</span> button appear on every product, as in Figure 10.
+    </div>
+    <p><b>Photo tips:</b> white or plain light background, product centred and filling most of the frame, at least 1200 × 1200 pixels, one product per photo.</p>
+
+    <h3>5.5 Products to review</h3>
+    <p>The catalogue was imported from your price sheet, and some products were marked <b>Needs review</b> because a detail was missing or unclear. To work through them:</p>
+    <ol>
+        <li>In <span class="ui">Products</span>, open the filters and choose <b>Needs review</b>.</li>
+        <li>Open each product, check the name, model, compatible printers and price.</li>
+        <li>Fix anything wrong, turn off <b>Needs review</b>, and save.</li>
+    </ol>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6" style="break-before:page">
+    <h2><span class="num">06</span>Categories and brands</h2>
+    <p class="section-lead">How the shop is organised. These rarely change.</p>
+    <div class="grid-2">
+        <figure><img src="img/11-categories.jpg" alt="Categories"><figcaption><b>Figure 12.</b> Categories with their product counts.</figcaption></figure>
+        <figure><img src="img/12-brands.jpg" alt="Brands"><figcaption><b>Figure 13.</b> Brands with their product counts.</figcaption></figure>
+    </div>
+    <h3>6.1 Categories</h3>
+    <ul>
+        <li>Each category has a French and English <b>name</b> and description, an <b>icon</b>, and an <b>Order</b> number: lower numbers show first in the shop menu.</li>
+        <li><b>Visible</b>: turn off to hide a whole category (for example while it is empty) without deleting it.</li>
+        <li>The two toner categories (Original and Compatible) are filled automatically from each product's <b>Toner type</b>.</li>
+    </ul>
+    <h3>6.2 Brands</h3>
+    <p>A simple list of names. Add a brand with <span class="ui">New brand</span>, or directly from a product with the <b>+</b> next to the Brand field. Only delete a brand that has no products.</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7" style="break-before:page">
+    <h2><span class="num">07</span>Delivery zones and international delivery</h2>
+    <p class="section-lead">What customers pay for delivery, and where you deliver.</p>
+
+    <h3>7.1 Delivery zones in Togo</h3>
+    <figure>
+        <img src="img/13-delivery-zones.jpg" alt="Delivery zones">
+        <figcaption><b>Figure 14.</b> Delivery zones with fee, delivery time and whether they are active.</figcaption>
+    </figure>
+    <ul>
+        <li><b>Name</b> and <b>Areas</b> (French and English): what the customer picks at checkout, and the neighbourhoods it covers.</li>
+        <li><b>Fee</b>: the delivery price in FCFA. <b>Leave it empty</b> for "on quote": the order then shows "delivery to be confirmed" and your team sets the fee.</li>
+        <li><b>Delivery time</b>: for example <code>24 – 48 h</code>, shown to customers.</li>
+        <li><b>Order</b>: position in the list. <b>Active</b>: turn off to stop offering a zone.</li>
+    </ul>
+    <div class="callout danger avoid-break">
+        <strong>Action needed before launch</strong>
+        The zone fees were set up as placeholders. Replace them with your real fees before customers start ordering for delivery.
+    </div>
+
+    <h3>7.2 International delivery</h3>
+    <figure>
+        <img src="img/14-delivery-countries.jpg" alt="International delivery countries">
+        <figcaption><b>Figure 15.</b> Countries you deliver to outside Togo, with fee and delivery time. Sample countries shown.</figcaption>
+    </figure>
+    <p>Click <span class="ui">New delivery country</span> to add one, or <span class="ui">Edit</span> on a row to change it:</p>
+    <ul>
+        <li><b>Country</b> and <b>Delivery fee</b>: one fixed fee for any order to that country.</li>
+        <li><b>Delivery time</b> in French and English, for example "5 à 10 jours" / "5 to 10 days".</li>
+        <li><b>Conditions</b>: shown at checkout, for example "Customs duties paid on arrival".</li>
+        <li><b>Delivery enabled</b>: customers can only choose enabled countries.</li>
+    </ul>
+    <div class="callout info avoid-break">
+        <strong>Two things must both be true for an international order</strong>
+        The country is enabled here, <b>and</b> every product in the cart has Availability set to <b>International</b> (section 5.2). A cart with a "Togo only" product cannot be sent abroad.
+    </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8" style="break-before:page">
+    <h2><span class="num">08</span>Exchange rates</h2>
+    <p class="section-lead">Visitors can view prices in FCFA, euros or US dollars using the selector at the top of the website.</p>
+    <figure>
+        <img src="img/15-currencies.jpg" alt="Exchange rates">
+        <figcaption><b>Figure 16.</b> Currencies, the rate in use, where it comes from and when it was last updated.</figcaption>
+    </figure>
+    <ul>
+        <li><b>Prices are stored and charged in FCFA.</b> These rates only change what visitors <i>see</i>. A customer viewing in euros still pays the FCFA amount.</li>
+        <li><b>Rate in use</b> and <b>Source</b>: rates are updated automatically where possible. The euro is fixed at 655.957 FCFA.</li>
+        <li><b>Manual rate</b>: enter a rate (FCFA for 1 unit) to override the automatic one, for example to round it.</li>
+        <li><b>Visitors can choose it</b>: turn a currency off to remove it from the selector.</li>
+    </ul>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9" style="break-before:page">
+    <h2><span class="num">09</span>Store settings</h2>
+    <p class="section-lead">Contact details and shop information shown across the website, in emails and on the WhatsApp button.</p>
+    <figure class="tall">
+        <img src="img/16-store-settings.jpg" alt="Store settings">
+        <figcaption><b>Figure 17.</b> Store settings: contact, head office, second shop and photo watermark.</figcaption>
+    </figure>
+    <div class="grid-2">
+        <div class="card"><h4>Contact</h4>
+            <ul>
+                <li><b>WhatsApp number</b>: used by every WhatsApp button on the site. International format, for example <code>+22893424472</code>.</li>
+                <li><b>Phone</b> and <b>Email (receives orders)</b>: new order emails go to this address.</li>
+                <li><b>Google Business Profile</b>: link to your Google listing for reviews.</li>
+            </ul>
+        </div>
+        <div class="card"><h4>Head office and second shop</h4>
+            <ul>
+                <li><b>Name</b>, <b>Address</b>, <b>Opening hours</b> in French and English, and an optional <b>Phone</b>.</li>
+                <li><b>Google Maps link</b>: paste the "Share" link from Google Maps so the "Directions" button is exact.</li>
+                <li>Fill in the <b>second shop</b> to offer it for pickup.</li>
+            </ul>
+        </div>
+    </div>
+    <h3>Photo watermark</h3>
+    <p><b>Opacity</b> (how see-through) and <b>Size</b> (share of photo width) of the GG-TECH logo placed on product photos. When photo uploads are on, <span class="ui">Regenerate all photos</span> reapplies the watermark to every photo; this takes a few minutes.</p>
+    <p>Click <span class="ui">Save</span> at the bottom. Changes appear on the website straight away.</p>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10" style="break-before:page">
+    <h2><span class="num">10</span>Online payments (FedaPay)</h2>
+    <p class="section-lead">FedaPay lets customers pay by mobile money (Moov, Mixx by Yas and others) or by Visa and Mastercard card.</p>
+    <figure>
+        <img src="img/17-payments.jpg" alt="Online payments settings">
+        <figcaption><b>Figure 18.</b> Settings &gt; Payments.</figcaption>
+    </figure>
+
+    <h3>10.1 What goes where</h3>
+    <table>
+        <tr><th style="width:32%">From your FedaPay account</th><th>In the admin (Settings &gt; Payments)</th></tr>
+        <tr><td>Secret key <code>sk_live_…</code></td><td><b>Secret key</b></td></tr>
+        <tr><td>Webhook secret</td><td><b>Webhook secret</b></td></tr>
+        <tr><td>Public key <code>pk_live_…</code></td><td>Not needed. Customers pay on FedaPay's own secure page.</td></tr>
+        <tr><td>Reference number</td><td>Not needed. Keep it for talking to FedaPay support.</td></tr>
+    </table>
+
+    <h3>10.2 Setting up FedaPay</h3>
+    <div class="steps">
+        <div class="step"><div>In the <b>FedaPay dashboard</b> (Workbench &gt; Webhooks), add the webhook address <code>https://ggtechstore.com/fedapay/webhook</code> and copy the webhook secret it gives you.</div></div>
+        <div class="step"><div>In the admin, open <span class="ui">Payments</span>. Set <b>Environment</b> to <b>Live (real money)</b> for <code>sk_live_</code> keys, or <b>Sandbox</b> for <code>sk_sandbox_</code> test keys. The page refuses a key that does not match the environment.</div></div>
+        <div class="step"><div>Paste the <b>Secret key</b> and the <b>Webhook secret</b>. Set <b>Active gateway</b> to <b>FedaPay</b>.</div></div>
+        <div class="step"><div>Turn on <span class="ui">Offer online payment at checkout</span> and click <span class="ui">Save</span>.</div></div>
+        <div class="step"><div><b>Test:</b> place a small order on the website, pay it, and check the order shows <span class="pill p-green">Paid online</span> in the admin and the money appears in FedaPay.</div></div>
+    </div>
+    <div class="callout info avoid-break">
+        <strong>Keys are stored securely</strong>
+        Once saved, keys are encrypted and the fields show only that a key is set. To replace a key, type the new one and save. Leaving the field empty keeps the current key.
+    </div>
+    <div class="callout warn avoid-break">
+        <strong>If online payment causes problems</strong>
+        Turn off <span class="ui">Offer online payment at checkout</span>. Customers can still order and pay at pickup or on delivery while the problem is fixed. Past payments are not affected.
+    </div>
+    <p><b>Refunds</b> are made in the FedaPay dashboard, not in the GG-TECH admin. After refunding, set the order to <b>Cancelled</b>.</p>
+    <p><b>PayGate Global</b> (Flooz, T-Money) is available as a backup gateway. It needs its own API key and the callback address <code>https://ggtechstore.com/paygate/callback</code>.</p>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11" style="break-before:page">
+    <h2><span class="num">11</span>Routines and checklists</h2>
+    <p class="section-lead">Simple habits that keep the store accurate and customers happy.</p>
+    <div class="tiles">
+        <div class="tile"><b>Twice a day</b><span>Confirm every New order and reply to new quotes.</span></div>
+        <div class="tile"><b>Every handover</b><span>Mark orders Ready, then Delivered once paid and received.</span></div>
+        <div class="tile"><b>Every week</b><span>Update stock, prices and a few "Needs review" products.</span></div>
+    </div>
+
+    <div class="grid-2">
+        <div class="card">
+            <h4>Daily</h4>
+            <ul class="check">
+                <li>Dashboard: "Orders to process" back to zero</li>
+                <li>Online orders show "Paid online" before packing</li>
+                <li>Delivery fees entered where "to be confirmed"</li>
+                <li>Ready orders handed over and marked Delivered</li>
+                <li>New quote requests answered</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h4>Weekly</h4>
+            <ul class="check">
+                <li>Sold-out options switched to not in stock</li>
+                <li>Price changes from suppliers updated</li>
+                <li>Some "Needs review" products checked</li>
+                <li>Cancelled online payments followed up</li>
+                <li>FedaPay balance matches "Paid online" orders</li>
+            </ul>
+        </div>
+    </div>
+
+    <h3>First week after launch</h3>
+    <ul class="check">
+        <li>Change the admin password (ask support)</li>
+        <li>Replace the placeholder delivery zone fees with real fees</li>
+        <li>Fill in the second shop's details in Store settings</li>
+        <li>Add the countries you deliver to abroad, with fees</li>
+        <li>Mark the products that can ship abroad as "International"</li>
+        <li>Enter the FedaPay keys and make one test payment</li>
+        <li>Confirm the prices of the BOOST USB flash drives (currently "price on request")</li>
+        <li>Send photos for products that have none, and the reshoots requested</li>
+    </ul>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12" style="break-before:page">
+    <h2><span class="num">12</span>Questions and troubleshooting</h2>
+    <p class="section-lead">Quick answers to common situations.</p>
+    <dl class="faq">
+        <dt>A customer says they paid, but the order shows "Awaiting payment".</dt>
+        <dd>Wait a few minutes and refresh: confirmation can take a moment. If it still has not changed, look up the transaction in the FedaPay dashboard using the customer's phone number and the time. If FedaPay shows it as approved, contact support with the order number.</dd>
+
+        <dt>I changed a product but the website still shows the old version.</dt>
+        <dd>Check you clicked <span class="ui">Save changes</span> and that the status is <b>Published</b>. Then refresh the website page (Ctrl+F5 on a computer).</dd>
+
+        <dt>A product does not appear in the shop.</dt>
+        <dd>It is probably a <b>Draft</b>, its category is not <b>Visible</b>, or it has no option with a price. Open it and check those three things.</dd>
+
+        <dt>A customer abroad cannot select their country.</dt>
+        <dd>Either the country is not enabled under International delivery, or a product in their cart is "Togo only".</dd>
+
+        <dt>We are not receiving order emails.</dt>
+        <dd>Check <b>Email (receives orders)</b> in Store settings and your spam folder. Sending emails needs an email service set up on the server; if it is still not working, contact support. Orders are always saved in the admin even when an email fails.</dd>
+
+        <dt>Can I delete an order?</dt>
+        <dd>No, and you should not need to. Set it to <b>Cancelled</b> instead, so your records stay complete.</dd>
+
+        <dt>The admin page looks broken or unstyled.</dt>
+        <dd>Refresh with Ctrl+F5. If it is still broken, take a screenshot and contact support.</dd>
+
+        <dt>I forgot the admin password.</dt>
+        <dd>Contact support. For security, passwords are reset by the developer, not by email.</dd>
+    </dl>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13" style="break-before:page">
+    <h2><span class="num">13</span>Support and technical reference</h2>
+    <p class="section-lead">For the GG-TECH manager, the developer, or whoever looks after the website technically. No passwords or keys are written in this manual.</p>
+
+    <h3>13.1 Getting help</h3>
+    <p>For anything this manual does not cover (password resets, new staff accounts, photo uploads, website changes or errors), contact ImpactDev support. Please include the <b>order or product</b> concerned, <b>what you did</b>, <b>what you expected</b> and a <b>screenshot</b>.</p>
+
+    <h3>13.2 Technical summary</h3>
+    <table>
+        <tr><th style="width:30%">Item</th><th>Value</th></tr>
+        <tr><td>Website</td><td><code>https://ggtechstore.com</code> (www and http redirect here)</td></tr>
+        <tr><td>Admin panel</td><td><code>https://ggtechstore.com/admin</code></td></tr>
+        <tr><td>FedaPay webhook</td><td><code>https://ggtechstore.com/fedapay/webhook</code></td></tr>
+        <tr><td>PayGate callback</td><td><code>https://ggtechstore.com/paygate/callback</code></td></tr>
+        <tr><td>Software</td><td>Laravel 13, Filament 5 admin, Livewire, Tailwind CSS, PHP 8.4</td></tr>
+        <tr><td>Database</td><td>MySQL, database <code>ggtech</code></td></tr>
+        <tr><td>Hosting</td><td>Ubuntu 24.04 server with Nginx and PHP 8.4 FPM, shared temporarily with another site. A dedicated server is planned.</td></tr>
+        <tr><td>App folder</td><td><code>/var/www/ggtech/current</code> (releases in <code>releases/</code>, <code>.env</code> and <code>storage</code> in <code>shared/</code>)</td></tr>
+        <tr><td>SSL certificate</td><td>Let's Encrypt, renews automatically</td></tr>
+        <tr><td>Source code</td><td>GitHub repository <code>ayocyber/GG-Tech-</code>, branch <code>main</code></td></tr>
+    </table>
+
+    <h3>13.3 Not set up yet</h3>
+    <ul>
+        <li><b>Outgoing email</b>: order and payment emails need a mail service (Resend or SMTP) with an address on <code>ggtechstore.com</code>.</li>
+        <li><b>Photo uploads from the admin</b>: need permanent photo storage (Cloudflare R2 or a shared folder on the server).</li>
+        <li><b>Self-service password change</b> for staff.</li>
+    </ul>
+
+    <div class="callout ok" style="margin-top:20pt">
+        <strong>Thank you</strong>
+        The GG-TECH online store is live and ready to take orders. Keep this manual next to the shop computer and share it with every staff member who uses the admin panel.
+    </div>
+</section>
+
+</body>
+</html>
