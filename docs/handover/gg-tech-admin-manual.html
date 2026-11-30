@@ -449,11 +449,23 @@
     </figure>
 
     <h3>5.4 Product photos</h3>
-    <p>Photos are cropped square and get the GG-TECH watermark automatically. The first photo is the cover; drag photos to change the order. <span class="ui">Add several photos</span> at the top of a product uploads many at once.</p>
-    <div class="callout warn avoid-break">
-        <strong>Photo uploads are switched off for now</strong>
-        On the current server, photo uploads from the admin are turned off, because photos added this way would be lost on the next website update. Until permanent photo storage is set up, send new photos to support and they are added for you. When uploads are turned on, the <b>Photos</b> section and the <span class="ui">Add several photos</span> button appear on every product, as in Figure 10.
+    <p>Every product has a <b>Photos</b> section at the bottom of its form (Figure 10). Photos are cropped square and get the GG-TECH watermark automatically, so you can upload them straight from your phone or camera.</p>
+    <h4>Adding one photo</h4>
+    <div class="steps">
+        <div class="step"><div>Open the product and scroll down to <b>Photos</b>.</div></div>
+        <div class="step"><div>Click <span class="ui">Add a photo</span>, then choose an image from your computer or phone (JPG, PNG or WebP).</div></div>
+        <div class="step"><div>Click <span class="ui">Save changes</span>. The watermarked photo appears in the shop straight away.</div></div>
     </div>
+    <h4>Adding many photos at once</h4>
+    <div class="steps">
+        <div class="step"><div>Open the product and click <span class="ui">Add several photos</span> at the top of the page.</div></div>
+        <div class="step"><div>Select all the photos in one go. They are added after the existing photos and watermarked automatically.</div></div>
+    </div>
+    <h4>Ordering and removing photos</h4>
+    <ul>
+        <li>The <b>first photo is the cover</b> shown in the shop lists. Drag the photos (arrows icon) to change their order, then save.</li>
+        <li>Click the bin icon on a photo to remove it, then save.</li>
+    </ul>
     <p><b>Photo tips:</b> white or plain light background, product centred and filling most of the frame, at least 1200 × 1200 pixels, one product per photo.</p>
 
     <h3>5.5 Products to review</h3>
@@ -563,7 +575,7 @@
         </div>
     </div>
     <h3>Photo watermark</h3>
-    <p><b>Opacity</b> (how see-through) and <b>Size</b> (share of photo width) of the GG-TECH logo placed on product photos. When photo uploads are on, <span class="ui">Regenerate all photos</span> reapplies the watermark to every photo; this takes a few minutes.</p>
+    <p><b>Opacity</b> (how see-through) and <b>Size</b> (share of photo width) of the GG-TECH logo placed on product photos. After changing these, click <span class="ui">Regenerate all photos</span> (top of the page) to reapply the watermark to every photo; this takes a few minutes.</p>
     <p>Click <span class="ui">Save</span> at the bottom. Changes appear on the website straight away.</p>
 </section>
 
@@ -647,7 +659,7 @@
         <li>Mark the products that can ship abroad as "International"</li>
         <li>Enter the FedaPay keys and make one test payment</li>
         <li>Confirm the prices of the BOOST USB flash drives (currently "price on request")</li>
-        <li>Send photos for products that have none, and the reshoots requested</li>
+        <li>Upload photos for products that have none, and the reshoots requested</li>
     </ul>
 </section>
 
@@ -688,7 +700,7 @@
     <p class="section-lead">For the GG-TECH manager, the developer, or whoever looks after the website technically. No passwords or keys are written in this manual.</p>
 
     <h3>13.1 Getting help</h3>
-    <p>For anything this manual does not cover (password resets, new staff accounts, photo uploads, website changes or errors), contact ImpactDev support. Please include the <b>order or product</b> concerned, <b>what you did</b>, <b>what you expected</b> and a <b>screenshot</b>.</p>
+    <p>For anything this manual does not cover (password resets, new staff accounts, website changes or errors), contact ImpactDev support. Please include the <b>order or product</b> concerned, <b>what you did</b>, <b>what you expected</b> and a <b>screenshot</b>.</p>
 
     <h3>13.2 Technical summary</h3>
     <table>
@@ -708,7 +720,6 @@
     <h3>13.3 Not set up yet</h3>
     <ul>
         <li><b>Outgoing email</b>: order and payment emails need a mail service (Resend or SMTP) with an address on <code>ggtechstore.com</code>.</li>
-        <li><b>Photo uploads from the admin</b>: need permanent photo storage (Cloudflare R2 or a shared folder on the server).</li>
         <li><b>Self-service password change</b> for staff.</li>
     </ul>
 
