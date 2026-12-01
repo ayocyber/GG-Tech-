@@ -21,6 +21,31 @@ it('builds public watermarked copies when a photo is saved', function () {
     expect([$width, $height])->toBe([400, 400]);
 });
 
+it('adds the GG-TECH watermark to uploaded photos by default', function () {
+    Storage::fake('local');
+    Storage::fake('public');
+
+    $canvas = imagecreatetruecolor(1200, 1200);
+    imagefill($canvas, 0, 0, imagecolorallocate($canvas, 255, 255, 255));
+    ob_start();
+    imagepng($canvas);
+    Storage::disk('local')->put('products/originals/1/white.png', ob_get_clean());
+
+    $image = ProductImage::factory()->create(['original_path' => 'products/originals/1/white.png']);
+
+    $copy = imagecreatefromstring(Storage::disk('public')->get($image->pathFor(1200)));
+    $markedPixels = 0;
+
+    for ($x = 900; $x < 1150; $x += 5) {
+        for ($y = 1050; $y < 1150; $y += 5) {
+            $markedPixels += (imagecolorat($copy, $x, $y) & 0xFFFFFF) !== 0xFFFFFF ? 1 : 0;
+        }
+    }
+
+    expect(config('store.watermark.enabled'))->toBeTrue()
+        ->and($markedPixels)->toBeGreaterThan(0);
+});
+
 it('stores photos on the disks chosen for production', function () {
     config(['store.disks.images' => 'r2_public', 'store.disks.originals' => 'r2_private']);
     Storage::fake('r2_public');

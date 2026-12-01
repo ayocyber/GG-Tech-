@@ -68,7 +68,7 @@ return [
     */
 
     'watermark' => [
-        'enabled' => (bool) env('STORE_WATERMARK', false),
+        'enabled' => (bool) env('STORE_WATERMARK', true),
         'path' => resource_path('images/watermark.png'),
         'width_percent' => 18,
         'opacity' => 16,
