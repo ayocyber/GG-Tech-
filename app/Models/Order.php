@@ -19,7 +19,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 #[Fillable([
-    'number', 'locale', 'market', 'currency', 'customer_name', 'email', 'phone', 'fulfilment', 'pickup_shop', 'delivery_zone_id',
+    'number', 'locale', 'market', 'currency', 'customer_name', 'first_name', 'last_name', 'email', 'phone', 'phone_country', 'fulfilment', 'pickup_shop', 'delivery_zone_id',
     'delivery_country', 'address', 'city', 'region', 'postal_code', 'landmark', 'notes', 'subtotal', 'delivery_fee', 'total', 'status', 'payment_method',
     'payment_status', 'payment_gateway', 'payment_identifier', 'payment_transaction_id', 'payment_reference', 'payment_provider_reference',
     'payment_network', 'paid_at',

@@ -18,7 +18,7 @@ beforeEach(function () {
 function onlineCheckout(): Testable
 {
     return Livewire::test(CheckoutForm::class)
-        ->set('customer_name', 'Ama Koffi')
+        ->set('first_name', 'Ama')->set('last_name', 'Koffi')
         ->set('email', 'ama@example.com')
         ->set('phone', '+228 90 12 34 56');
 }
@@ -111,4 +111,13 @@ it('refuses online payment while it is switched off', function () {
         ->assertHasErrors('payment_option');
 
     expect(Order::query()->count())->toBe(0);
+});
+
+it('tells visitors they can pay online instead of announcing it as coming soon', function () {
+    $product = Product::factory()->priced(45000)->create();
+    app(Cart::class)->add($product->variants->first());
+
+    $this->get('/fr/checkout')
+        ->assertSee('Payez en ligne par mobile money ou carte')
+        ->assertDontSee('bientôt disponible');
 });

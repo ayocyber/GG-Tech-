@@ -117,7 +117,7 @@ it('shows the amount charged in FCFA at checkout and still charges FCFA', functi
         ->assertSee('Montant facturé')
         ->assertSee(Market::Togo->format(45000))
         ->assertSee('Payer 45')
-        ->set('customer_name', 'Kossi Mensah')
+        ->set('first_name', 'Kossi')->set('last_name', 'Mensah')
         ->set('email', 'kossi@example.com')
         ->set('phone', '+33 6 12 34 56 78')
         ->set('fulfilment', 'pickup')
@@ -128,4 +128,12 @@ it('shows the amount charged in FCFA at checkout and still charges FCFA', functi
     expect(Order::query()->sole())
         ->currency->toBe('XOF')
         ->total->toBe(45000);
+});
+
+it('lets visitors see prices in naira out of the box', function () {
+    $naira = Currency::query()->where('code', 'NGN')->sole();
+
+    expect($naira->isUsable())->toBeTrue()
+        ->and($naira->isManual())->toBeTrue()
+        ->and(app(DisplayCurrency::class)->convert(44532, 'NGN'))->toBeGreaterThan(99000.0);
 });

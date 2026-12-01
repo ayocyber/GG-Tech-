@@ -14,6 +14,7 @@ use App\Services\Currency\DisplayCurrency;
 use App\Services\Delivery\InternationalDeliveryPricing;
 use App\Services\Payments\PaymentGateways;
 use App\Services\Payments\PaymentSettings;
+use App\Support\PhoneCountries;
 use App\Support\ShopLocation;
 use Closure;
 use Illuminate\Database\Query\Builder;
@@ -28,9 +29,13 @@ use Livewire\Component;
 
 class CheckoutForm extends Component
 {
-    public string $customer_name = '';
+    public string $first_name = '';
+
+    public string $last_name = '';
 
     public string $email = '';
+
+    public string $phone_country = PhoneCountries::Default;
 
     public string $phone = '';
 
@@ -64,8 +69,39 @@ class CheckoutForm extends Component
     {
         $this->fulfilment = FulfilmentMethod::Pickup->value;
         $this->pickup_shop = ShopLocation::listed()->first()?->shop->value ?? '';
-        $this->phone = Market::current()->phonePrefix().' ';
         $this->payment_option = $this->onlinePaymentsEnabled ? self::PayOnline : self::PayLater;
+    }
+
+    /**
+     * A customer ordering for delivery abroad most likely has a phone number from that country.
+     */
+    public function updatedDeliveryCountry(string $country): void
+    {
+        if (blank($this->phone) && PhoneCountries::exists($country)) {
+            $this->phone_country = $country;
+        }
+    }
+
+    /**
+     * A full international number typed or pasted into the field moves to the matching country code.
+     */
+    public function updatedPhone(string $number): void
+    {
+        $country = PhoneCountries::countryOf($this->phone_country, $number);
+
+        if ($country !== $this->phone_country || str_starts_with(trim($number), '+') || str_starts_with(trim($number), '00')) {
+            $this->phone_country = $country;
+            $this->phone = PhoneCountries::localDigits($country, $number);
+        }
+    }
+
+    /**
+     * @return Collection<string, array{name: string, dial: string, flag: string}>
+     */
+    #[Computed]
+    public function phoneCountries(): Collection
+    {
+        return PhoneCountries::options();
     }
 
     /**
@@ -166,6 +202,8 @@ class CheckoutForm extends Component
         $validated = $this->validate($this->checkoutRules($market));
 
         $validated['pay_online'] = $validated['payment_option'] === self::PayOnline;
+        $validated['phone_country'] = PhoneCountries::countryOf($validated['phone_country'], $validated['phone']);
+        $validated['phone'] = PhoneCountries::format($validated['phone_country'], $validated['phone']);
         unset($validated['payment_option']);
 
         try {
@@ -196,9 +234,11 @@ class CheckoutForm extends Component
             ->reject(fn (FulfilmentMethod $method) => $method === FulfilmentMethod::International && $this->countries->isEmpty());
 
         return [
-            'customer_name' => ['required', 'string', 'max:120'],
+            'first_name' => ['required', 'string', 'max:60'],
+            'last_name' => ['required', 'string', 'max:60'],
             'email' => ['required', 'email', 'max:190'],
-            'phone' => ['required', 'string', 'max:30', 'regex:/^\+?[0-9 ()\-.]{8,}$/'],
+            'phone_country' => ['required', Rule::in(array_keys(PhoneCountries::DialCodes))],
+            'phone' => ['required', 'string', 'max:30', 'regex:/^\+?[0-9 ()\-.]{6,}$/'],
             'fulfilment' => ['required', Rule::in($methods->map->value)],
             'pickup_shop' => [
                 Rule::requiredIf(! $isDelivery),
@@ -226,7 +266,7 @@ class CheckoutForm extends Component
             ],
             'address' => [Rule::requiredIf($isDelivery || $isInternational), 'nullable', 'string', 'max:255'],
             'city' => [Rule::requiredIf($isDelivery || $isInternational), 'nullable', 'string', 'max:120'],
-            'region' => ['nullable', 'string', 'max:120'],
+            'region' => [Rule::requiredIf($isInternational), 'nullable', 'string', 'max:120'],
             'postal_code' => ['nullable', 'string', 'max:20'],
             'landmark' => ['nullable', 'string', 'max:255'],
             'notes' => ['nullable', 'string', 'max:1000'],
@@ -248,8 +288,10 @@ class CheckoutForm extends Component
     protected function validationAttributes(): array
     {
         return [
-            'customer_name' => __('full name'),
+            'first_name' => __('first name'),
+            'last_name' => __('last name'),
             'email' => __('email'),
+            'phone_country' => __('country code'),
             'phone' => __('phone'),
             'pickup_shop' => __('pickup shop'),
             'delivery_zone_id' => __('delivery zone'),

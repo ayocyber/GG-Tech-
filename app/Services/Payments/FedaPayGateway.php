@@ -155,8 +155,8 @@ class FedaPayGateway implements PaymentGateway
         $digits = preg_replace('/\D/', '', $order->phone);
 
         return array_filter([
-            'firstname' => $names[0] ?? null,
-            'lastname' => $names[1] ?? $names[0] ?? null,
+            'firstname' => $order->first_name ?: ($names[0] ?? null),
+            'lastname' => $order->last_name ?: ($names[1] ?? $names[0] ?? null),
             'email' => $order->email,
             // FedaPay needs the phone's country; only Togolese numbers are certain from the prefix.
             'phone_number' => strlen($digits) === 11 && str_starts_with($digits, '228')

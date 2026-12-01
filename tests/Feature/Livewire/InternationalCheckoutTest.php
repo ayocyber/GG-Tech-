@@ -24,7 +24,7 @@ beforeEach(function () {
 function internationalCheckout(string $countryCode = 'FR'): Testable
 {
     return Livewire::test(CheckoutForm::class)
-        ->set('customer_name', 'Kossi Mensah')
+        ->set('first_name', 'Kossi')->set('last_name', 'Mensah')
         ->set('email', 'kossi@example.com')
         ->set('phone', '+33 6 12 34 56 78')
         ->set('fulfilment', 'international')
@@ -46,8 +46,37 @@ it('offers international delivery only once staff enabled a country', function (
     Livewire::test(CheckoutForm::class)
         ->assertSee('Livraison internationale')
         ->set('fulfilment', 'international')
-        ->assertSee('France')
-        ->assertDontSee('Ghana');
+        ->assertSeeHtml('wire:key="country-FR"')
+        ->assertDontSeeHtml('wire:key="country-GH"');
+});
+
+it('requires the region or state for a delivery abroad', function () {
+    $product = Product::factory()->international()->priced()->create();
+    app(Cart::class)->add($product->variants->first());
+    DeliveryCountry::factory()->create(['country_code' => 'FR']);
+
+    Livewire::test(CheckoutForm::class)
+        ->set('first_name', 'Kossi')->set('last_name', 'Mensah')
+        ->set('email', 'kossi@example.com')
+        ->set('phone', '+33 6 12 34 56 78')
+        ->set('fulfilment', 'international')
+        ->set('delivery_country', 'FR')
+        ->set('address', '12 rue de la Paix')
+        ->set('city', 'Paris')
+        ->set('payment_option', 'later')
+        ->call('placeOrder')
+        ->assertHasErrors(['region' => 'required']);
+});
+
+it('picks the phone code of the delivery country while the phone is still empty', function () {
+    $product = Product::factory()->international()->priced()->create();
+    app(Cart::class)->add($product->variants->first());
+    DeliveryCountry::factory()->create(['country_code' => 'FR']);
+
+    Livewire::test(CheckoutForm::class)
+        ->set('fulfilment', 'international')
+        ->set('delivery_country', 'FR')
+        ->assertSet('phone_country', 'FR');
 });
 
 it('places an international order with the fixed fee of the destination country', function () {
@@ -168,7 +197,7 @@ it('blocks a Togo-only product abroad even when the form is bypassed', function 
     app(Cart::class)->add($togoOnly->variants->first());
 
     expect(fn () => app(PlaceOrder::class)->handle([
-        'customer_name' => 'Kossi Mensah',
+        'first_name' => 'Kossi', 'last_name' => 'Mensah',
         'email' => 'kossi@example.com',
         'phone' => '+33 6 12 34 56 78',
         'fulfilment' => 'international',

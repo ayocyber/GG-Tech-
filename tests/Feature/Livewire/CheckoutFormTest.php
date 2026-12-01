@@ -17,7 +17,7 @@ use Livewire\Livewire;
 function fillCustomer(Testable $checkout): Testable
 {
     return $checkout
-        ->set('customer_name', 'Ama Koffi')
+        ->set('first_name', 'Ama')->set('last_name', 'Koffi')
         ->set('email', 'ama@example.com')
         ->set('phone', '+228 90 12 34 56');
 }
@@ -139,7 +139,51 @@ it('starts checkout on free in-store pickup', function () {
 
     Livewire::test(CheckoutForm::class)
         ->assertSet('fulfilment', 'pickup')
-        ->assertSet('phone', '+228 ');
+        ->assertSet('phone_country', 'TG')
+        ->assertSet('phone', '');
+});
+
+it('stores the first and last name and the full international phone number', function () {
+    $product = Product::factory()->priced()->create();
+    app(Cart::class)->add($product->variants->first());
+
+    Livewire::test(CheckoutForm::class)
+        ->set('first_name', 'Ama')->set('last_name', 'Koffi')
+        ->set('email', 'ama@example.com')
+        ->set('phone_country', 'GH')
+        ->set('phone', '024 123 4567')
+        ->set('payment_option', 'later')
+        ->call('placeOrder')
+        ->assertHasNoErrors();
+
+    $order = Order::query()->sole();
+
+    expect($order->only(['first_name', 'last_name', 'customer_name', 'phone', 'phone_country']))->toBe([
+        'first_name' => 'Ama',
+        'last_name' => 'Koffi',
+        'customer_name' => 'Ama Koffi',
+        'phone' => '+233 241234567',
+        'phone_country' => 'GH',
+    ]);
+});
+
+it('moves a pasted international number to its country code', function () {
+    $product = Product::factory()->priced()->create();
+    app(Cart::class)->add($product->variants->first());
+
+    Livewire::test(CheckoutForm::class)
+        ->set('phone', '+234 803 123 4567')
+        ->assertSet('phone_country', 'NG')
+        ->assertSet('phone', '8031234567');
+});
+
+it('requires a first and last name', function () {
+    $product = Product::factory()->priced()->create();
+    app(Cart::class)->add($product->variants->first());
+
+    Livewire::test(CheckoutForm::class)
+        ->call('placeOrder')
+        ->assertHasErrors(['first_name' => 'required', 'last_name' => 'required']);
 });
 
 it('rejects a phone number that is too short', function () {
@@ -147,7 +191,7 @@ it('rejects a phone number that is too short', function () {
     app(Cart::class)->add($product->variants->first());
 
     Livewire::test(CheckoutForm::class)
-        ->set('customer_name', 'Ama Koffi')
+        ->set('first_name', 'Ama')->set('last_name', 'Koffi')
         ->set('email', 'ama@example.com')
         ->set('phone', '1234')
         ->set('fulfilment', 'pickup')

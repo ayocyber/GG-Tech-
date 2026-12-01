@@ -563,5 +563,14 @@
     "We deliver abroad only to the countries below, at a fixed fee per country. Products marked “Togo only” cannot be sent abroad. Customs duties and taxes in the destination country may apply.": "Nous livrons à l’étranger uniquement dans les pays ci-dessous, avec des frais fixes par pays. Les produits marqués « Togo uniquement » ne peuvent pas être envoyés à l’étranger. Des droits de douane et taxes peuvent s’appliquer dans le pays de destination.",
     "Free in-store pickup · 24–48 h delivery in Lomé · WhatsApp support": "Retrait gratuit en boutique · Livraison 24–48 h à Lomé · Support WhatsApp",
     "Test payment page": "Page de paiement de test",
-    "With a real gateway, the customer pays on the gateway’s own page (PayGate or FedaPay). Choose what should happen for this test.": "Avec une vraie passerelle, le client paie sur la page de la passerelle (PayGate ou FedaPay). Choisissez le résultat de ce test."
+    "With a real gateway, the customer pays on the gateway’s own page (PayGate or FedaPay). Choose what should happen for this test.": "Avec une vraie passerelle, le client paie sur la page de la passerelle (PayGate ou FedaPay). Choisissez le résultat de ce test.",
+    "First name": "Prénom",
+    "Last name": "Nom",
+    "Country code": "Indicatif du pays",
+    "first name": "prénom",
+    "last name": "nom",
+    "country code": "indicatif du pays",
+    "Pay on delivery or at pickup": "Paiement à la livraison ou au retrait",
+    "Prices in FCFA. Pay online by mobile money or card, or on delivery.": "Prix en FCFA. Payez en ligne par mobile money ou carte, ou à la livraison.",
+    "Prices in FCFA. Pay on delivery or at pickup.": "Prix en FCFA. Paiement à la livraison ou au retrait."
 }

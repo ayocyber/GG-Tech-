@@ -7,19 +7,33 @@
                 <h2 class="text-xl font-semibold">{{ __('Contact') }}</h2>
             </div>
             <div class="mt-6 grid gap-5 sm:grid-cols-2">
-                <div class="sm:col-span-2">
-                    <label for="customer_name" class="field-label">{{ __('Full name') }}</label>
-                    <input id="customer_name" type="text" wire:model.blur="customer_name" autocomplete="name" class="field-input" required>
-                    @error('customer_name') <p class="field-error">{{ $message }}</p> @enderror
+                <div>
+                    <label for="first_name" class="field-label">{{ __('First name') }}</label>
+                    <input id="first_name" type="text" wire:model.blur="first_name" autocomplete="given-name" class="field-input" required>
+                    @error('first_name') <p class="field-error">{{ $message }}</p> @enderror
                 </div>
                 <div>
+                    <label for="last_name" class="field-label">{{ __('Last name') }}</label>
+                    <input id="last_name" type="text" wire:model.blur="last_name" autocomplete="family-name" class="field-input" required>
+                    @error('last_name') <p class="field-error">{{ $message }}</p> @enderror
+                </div>
+                <div class="sm:col-span-2">
                     <label for="email" class="field-label">{{ __('Email') }}</label>
                     <input id="email" type="email" wire:model.blur="email" autocomplete="email" class="field-input" required>
                     @error('email') <p class="field-error">{{ $message }}</p> @enderror
                 </div>
-                <div>
+                <div class="sm:col-span-2">
                     <label for="phone" class="field-label">{{ __('Phone (WhatsApp)') }}</label>
-                    <input id="phone" type="tel" wire:model.blur="phone" autocomplete="tel" class="field-input" required>
+                    <div class="flex gap-2">
+                        <label for="phone_country" class="sr-only">{{ __('Country code') }}</label>
+                        <select id="phone_country" wire:model.live="phone_country" autocomplete="tel-country-code" class="field-input w-32 shrink-0 sm:w-40">
+                            @foreach ($this->phoneCountries as $code => $country)
+                                <option wire:key="dial-{{ $code }}" value="{{ $code }}">{{ $country['flag'] }} {{ $country['dial'] }} · {{ $country['name'] }}</option>
+                            @endforeach
+                        </select>
+                        <input id="phone" type="tel" inputmode="tel" wire:model.blur="phone" autocomplete="tel-national" placeholder="90 12 34 56" class="field-input min-w-0 flex-1" required>
+                    </div>
+                    @error('phone_country') <p class="field-error">{{ $message }}</p> @enderror
                     @error('phone') <p class="field-error">{{ $message }}</p> @enderror
                 </div>
             </div>
@@ -134,8 +148,8 @@
                                 @error('city') <p class="field-error">{{ $message }}</p> @enderror
                             </div>
                             <div>
-                                <label for="region" class="field-label">{{ __('Region / state') }} <span class="font-normal text-muted">({{ __('if any') }})</span></label>
-                                <input id="region" type="text" wire:model.blur="region" autocomplete="address-level1" class="field-input">
+                                <label for="region" class="field-label">{{ __('Region / state') }}</label>
+                                <input id="region" type="text" wire:model.blur="region" autocomplete="address-level1" class="field-input" required>
                                 @error('region') <p class="field-error">{{ $message }}</p> @enderror
                             </div>
                             <div>
@@ -239,7 +253,7 @@
                 <div class="mt-6 flex gap-4 rounded-2xl border border-royal/20 bg-royal-50 p-5">
                     <x-glyph name="sparkles" class="size-6 text-royal" />
                     <div class="text-sm">
-                        <p class="font-semibold text-navy">{{ __('Online payment coming soon') }}</p>
+                        <p class="font-semibold text-navy">{{ __('Pay on delivery or at pickup') }}</p>
                         <p class="mt-1 text-muted">{{ __('Place your order now: we confirm it on WhatsApp during opening hours. You pay on delivery or at pickup.') }}</p>
                     </div>
                 </div>

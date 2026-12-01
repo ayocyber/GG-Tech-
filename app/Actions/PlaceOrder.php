@@ -30,7 +30,7 @@ class PlaceOrder
     ) {}
 
     /**
-     * @param  array{customer_name: string, email: string, phone: string, fulfilment: string, pickup_shop?: string|null, delivery_zone_id?: int|null, delivery_country?: string|null, address?: string|null, city?: string|null, region?: string|null, postal_code?: string|null, landmark?: string|null, notes?: string|null, pay_online?: bool}  $details
+     * @param  array{first_name: string, last_name: string, email: string, phone: string, phone_country?: string|null, fulfilment: string, pickup_shop?: string|null, delivery_zone_id?: int|null, delivery_country?: string|null, address?: string|null, city?: string|null, region?: string|null, postal_code?: string|null, landmark?: string|null, notes?: string|null, pay_online?: bool}  $details
      *
      * @throws ValidationException when the destination country is not enabled or a product may not leave Togo.
      */
@@ -73,9 +73,12 @@ class PlaceOrder
                 'locale' => app()->getLocale(),
                 'market' => $market,
                 'currency' => $market->currency(),
-                'customer_name' => $details['customer_name'],
+                'customer_name' => trim($details['first_name'].' '.$details['last_name']),
+                'first_name' => $details['first_name'],
+                'last_name' => $details['last_name'],
                 'email' => $details['email'],
                 'phone' => $details['phone'],
+                'phone_country' => $details['phone_country'] ?? null,
                 'fulfilment' => $fulfilment,
                 'pickup_shop' => $fulfilment === FulfilmentMethod::Pickup ? ($details['pickup_shop'] ?? Shop::HeadOffice->value) : null,
                 'delivery_zone_id' => $zone?->id,

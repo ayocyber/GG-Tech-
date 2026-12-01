@@ -51,7 +51,7 @@ it('sends an online order to the FedaPay payment page', function () {
 
     Livewire::test(CheckoutForm::class)
         ->assertSee('Payer maintenant par mobile money ou carte')
-        ->set('customer_name', 'Ama Koffi')
+        ->set('first_name', 'Ama')->set('last_name', 'Koffi')
         ->set('email', 'ama@example.com')
         ->set('phone', '+228 90 12 34 56')
         ->set('fulfilment', 'pickup')
@@ -72,7 +72,7 @@ it('keeps the order and offers to try again when FedaPay cannot be reached', fun
     app(Cart::class)->add($product->variants->first());
 
     Livewire::test(CheckoutForm::class)
-        ->set('customer_name', 'Ama Koffi')
+        ->set('first_name', 'Ama')->set('last_name', 'Koffi')
         ->set('email', 'ama@example.com')
         ->set('phone', '+228 90 12 34 56')
         ->set('fulfilment', 'pickup')
