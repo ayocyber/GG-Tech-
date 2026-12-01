@@ -64,16 +64,16 @@ it('adds a currency and fetches its automatic rate straight away', function () {
 
 it('requires a manual rate for a currency with no automatic source', function () {
     Livewire::test(ManageCurrencies::class)
-        ->callAction('create', data: ['code' => 'NGN', 'is_enabled' => true])
+        ->callAction('create', data: ['code' => 'GHS', 'is_enabled' => true])
         ->assertHasActionErrors(['manual_rate' => 'required']);
 
     Http::fake();
 
     Livewire::test(ManageCurrencies::class)
-        ->callAction('create', data: ['code' => 'NGN', 'manual_rate' => 0.39, 'is_enabled' => true])
+        ->callAction('create', data: ['code' => 'GHS', 'manual_rate' => 0.39, 'is_enabled' => true])
         ->assertHasNoActionErrors();
 
-    expect(currency('NGN')->rate())->toBe(0.39);
+    expect(currency('GHS')->rate())->toBe(0.39);
 });
 
 it('refuses a currency twice or one outside the supported list', function (string $code) {
