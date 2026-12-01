@@ -1,4 +1,4 @@
-<x-layouts.store :title="__('Quote request :number', ['number' => $quote->number])">
+<x-layouts.store :title="__('Quote request :number', ['number' => $quote->number])" noindex>
     <div class="container-page max-w-2xl py-16 text-center">
         <span class="mx-auto flex size-16 items-center justify-center rounded-full bg-royal-50 text-royal">
             <x-glyph name="check" class="size-8" />

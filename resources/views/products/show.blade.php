@@ -4,9 +4,26 @@
     $name = $product->translate('name');
     $description = $product->translate('description');
     $shortDescription = $product->translate('short_description');
+    $searchDescription = \App\Support\Seo::description(
+        $shortDescription ?: $name,
+        $product->brand ? trim($product->brand->name.' '.$product->model) : null,
+        $product->shipsAbroad()
+            ? __('Delivery across Togo and abroad, free pickup in Lomé')
+            : __('Delivery across Togo, free pickup in Lomé'),
+    );
 @endphp
 
-<x-layouts.store :title="$name" :description="$shortDescription">
+@push('structured-data')
+    {!! \App\Support\Seo::jsonLd(\App\Support\Seo::productSchema($product, \App\Enums\Market::current())) !!}
+    {!! \App\Support\Seo::jsonLd(\App\Support\Seo::breadcrumbSchema(array_filter([
+        route('home') => __('Home'),
+        route('shop') => __('Shop'),
+        $product->category ? route('shop', ['category' => $product->category]) : null => $product->category?->translate('name'),
+        route('products.show', ['product' => $product]) => $name,
+    ]))) !!}
+@endpush
+
+<x-layouts.store :title="$name" :description="$searchDescription" :image="$product->images->first()?->url(1200)" type="product">
     <div class="container-page py-8">
         <nav class="flex flex-wrap items-center gap-1.5 text-xs text-muted" aria-label="{{ __('Breadcrumb') }}">
             <a href="{{ route('home') }}" class="hover:text-royal">{{ __('Home') }}</a>

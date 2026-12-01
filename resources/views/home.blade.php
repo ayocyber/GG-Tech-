@@ -4,6 +4,11 @@
     $heroProducts = $featuredProducts->filter(fn ($product) => $product->coverImage)->take(3)->values();
 @endphp
 
+@push('structured-data')
+    {!! \App\Support\Seo::jsonLd(\App\Support\Seo::storeSchema()) !!}
+    {!! \App\Support\Seo::jsonLd(\App\Support\Seo::websiteSchema()) !!}
+@endpush
+
 <x-layouts.store>
     {{-- Hero --}}
     <section class="relative isolate overflow-hidden bg-navy text-white">

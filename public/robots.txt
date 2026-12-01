@@ -1,2 +1,10 @@
 User-agent: *
-Disallow:
+Disallow: /admin
+Disallow: /*/cart
+Disallow: /*/checkout
+Disallow: /*/orders/
+Disallow: /*/quotes/
+Disallow: /*/payments/
+Disallow: /livewire
+
+Sitemap: https://ggtechstore.com/sitemap.xml

@@ -1,4 +1,4 @@
-<x-layouts.store :title="__('Demo payment')">
+<x-layouts.store :title="__('Demo payment')" noindex>
     <div class="container-page max-w-xl py-16">
         <div class="card overflow-hidden">
             <div class="bg-amber-400 px-6 py-3 text-center text-sm font-bold uppercase tracking-wide text-navy">

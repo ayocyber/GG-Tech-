@@ -1,4 +1,4 @@
-<x-layouts.store :title="__('Checkout')">
+<x-layouts.store :title="__('Checkout')" noindex>
     <div class="container-page py-12">
         <a href="{{ route('cart') }}" class="text-sm font-medium text-muted hover:text-royal">← {{ __('Back to cart') }}</a>
         <h1 class="mt-3 text-3xl font-bold sm:text-4xl">{{ __('Checkout') }}</h1>

@@ -1,10 +1,11 @@
-@props(['title' => null, 'description' => null])
+@props(['title' => null, 'description' => null, 'image' => null, 'type' => 'website', 'noindex' => false])
 
 @php
     use App\Enums\TonerType;
     use App\Models\Setting;
     use App\Services\Currency\DisplayCurrency;
     use App\Support\LocaleSwitcher;
+    use App\Support\Seo;
     use App\Support\WhatsApp;
 
     $pageTitle = $title ? $title.' · GG-TECH' : 'GG-TECH · '.__('IT equipment in Lomé, Togo');
@@ -23,12 +24,27 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{{ $pageTitle }}</title>
         <meta name="description" content="{{ $pageDescription }}">
+        @if ($noindex)
+            <meta name="robots" content="noindex, follow">
+        @else
+            <link rel="canonical" href="{{ Seo::canonicalUrl() }}">
+            @foreach (Seo::alternateUrls() as $hreflang => $alternateUrl)
+                <link rel="alternate" hreflang="{{ $hreflang }}" href="{{ $alternateUrl }}">
+            @endforeach
+        @endif
+        <meta property="og:site_name" content="GG-TECH">
+        <meta property="og:type" content="{{ $type }}">
         <meta property="og:title" content="{{ $pageTitle }}">
         <meta property="og:description" content="{{ $pageDescription }}">
-        <meta property="og:image" content="{{ asset('images/gg-tech-logo-full.png') }}">
+        <meta property="og:url" content="{{ Seo::canonicalUrl() }}">
+        <meta property="og:image" content="{{ $image ?? asset('images/gg-tech-logo-full.png') }}">
+        <meta property="og:locale" content="{{ Seo::openGraphLocale() }}">
+        <meta property="og:locale:alternate" content="{{ Seo::openGraphLocale($otherLocale) }}">
+        <meta name="twitter:card" content="{{ $image ? 'summary_large_image' : 'summary' }}">
         <meta name="theme-color" content="#0a1033">
         <link rel="icon" href="{{ asset('images/gg-tech-logo.png') }}">
-        <link rel="alternate" hreflang="{{ $otherLocale }}" href="{{ LocaleSwitcher::urlFor($otherLocale) }}">
+        <link rel="apple-touch-icon" href="{{ asset('images/gg-tech-logo.png') }}">
+        @stack('structured-data')
 
         @fonts
         @vite(['resources/css/app.css', 'resources/js/app.js'])

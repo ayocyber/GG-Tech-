@@ -4,7 +4,7 @@
     use App\Support\WhatsApp;
 @endphp
 
-<x-layouts.store :title="__('Order :number', ['number' => $order->number])">
+<x-layouts.store :title="__('Order :number', ['number' => $order->number])" noindex>
     <div class="container-page max-w-3xl py-16">
         <div class="text-center">
             @if ($order->paysOnline() && ! $order->isPaid())
