@@ -31,6 +31,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->profile(isSimple: false)
             ->brandName('GG-TECH')
             ->brandLogo(asset('images/gg-tech-logo.png'))
             ->brandLogoHeight('2.5rem')
