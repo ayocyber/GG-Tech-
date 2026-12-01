@@ -712,12 +712,27 @@
         <tr><td>Software</td><td>Laravel 13, Filament 5 admin, Livewire, Tailwind CSS, PHP 8.4</td></tr>
         <tr><td>Database</td><td>MySQL, database <code>ggtech</code></td></tr>
         <tr><td>Hosting</td><td>Ubuntu 24.04 server with Nginx and PHP 8.4 FPM, shared temporarily with another site. A dedicated server is planned.</td></tr>
-        <tr><td>App folder</td><td><code>/var/www/ggtech/current</code> (releases in <code>releases/</code>, <code>.env</code> and <code>storage</code> in <code>shared/</code>)</td></tr>
+        <tr><td>App folder</td><td><code>/var/www/ggtech/current</code> (releases in <code>releases/</code>; <code>.env</code>, <code>storage</code> and product photos <code>media</code> in <code>shared/</code>)</td></tr>
         <tr><td>SSL certificate</td><td>Let's Encrypt, renews automatically</td></tr>
         <tr><td>Source code</td><td>GitHub repository <code>ayocyber/GG-Tech-</code>, branch <code>main</code></td></tr>
     </table>
 
-    <h3>13.3 Not set up yet</h3>
+    <h3>13.3 Deploying an update</h3>
+    <p>The server has only 1 GB of memory, so the website is <b>built on a developer computer</b> and only the finished files are uploaded. The script <code>/var/www/ggtech/deploy.sh</code> on the server does the rest.</p>
+    <div class="steps">
+        <div class="step"><div><b>Build locally</b> from a clean copy of <code>main</code>: <code>git archive main | tar -x -C build/</code>, then in <code>build/</code> run <code>composer install --no-dev --optimize-autoloader</code>, <code>npm ci &amp;&amp; npm run build</code>, and delete <code>node_modules</code>. Check <code>vite.config.js</code> for unexpected code before running npm.</div></div>
+        <div class="step"><div><b>Package and upload</b>: <code>tar -czf ggtech-&lt;commit&gt;.tar.gz -C build .</code>, then copy it to <code>/tmp/</code> on the server with <code>scp</code>.</div></div>
+        <div class="step"><div><b>Deploy</b>: on the server run <code>/var/www/ggtech/deploy.sh /tmp/ggtech-&lt;commit&gt;.tar.gz &lt;commit&gt;</code>.</div></div>
+        <div class="step"><div><b>Check</b> the home page, a product page with a photo, and <code>/admin</code>.</div></div>
+    </div>
+    <p>The script unpacks the release into <code>releases/&lt;commit&gt;</code>, links the shared <code>.env</code>, <code>storage</code> and product photos, publishes the admin assets, runs the migrations, caches the configuration, switches <code>current</code> to the new release, reloads PHP and keeps the last three releases.</p>
+    <div class="callout danger avoid-break">
+        <strong>Never replace the product photos folder</strong>
+        Product photos live in <code>/var/www/ggtech/shared/media</code>. Each release's <code>public/media</code> must be a link to that folder, never the <code>public/media</code> folder from the code repository: that folder holds old photos with different product numbers, and using it would show the wrong photos and lose every photo uploaded from the admin. The deploy script handles this automatically. Never run <code>php artisan db:seed</code> on the live database.
+    </div>
+    <p><b>Rolling back</b>: point <code>current</code> at the previous folder in <code>releases/</code> (<code>ln -sfn /var/www/ggtech/releases/&lt;previous&gt; /var/www/ggtech/current</code>), then <code>sudo systemctl reload php8.4-fpm</code>. Only do this when the newer release added no database migrations.</p>
+
+    <h3>13.4 Not set up yet</h3>
     <ul>
         <li><b>Outgoing email</b>: order and payment emails need a mail service (Resend or SMTP) with an address on <code>ggtechstore.com</code>.</li>
         <li><b>Self-service password change</b> for staff.</li>
