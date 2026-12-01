@@ -25,12 +25,35 @@
                 <div class="sm:col-span-2">
                     <label for="phone" class="field-label">{{ __('Phone (WhatsApp)') }}</label>
                     <div class="flex gap-2">
-                        <label for="phone_country" class="sr-only">{{ __('Country code') }}</label>
-                        <select id="phone_country" wire:model.live="phone_country" autocomplete="tel-country-code" class="field-input w-32 shrink-0 sm:w-40">
-                            @foreach ($this->phoneCountries as $code => $country)
-                                <option wire:key="dial-{{ $code }}" value="{{ $code }}">{{ $country['flag'] }} {{ $country['dial'] }} · {{ $country['name'] }}</option>
-                            @endforeach
-                        </select>
+                        @php($selectedPhoneCountry = $this->phoneCountries[$phone_country] ?? null)
+                        <div class="relative shrink-0" x-data="{ open: false, search: '' }" x-on:keydown.escape.window="open = false" x-on:click.outside="open = false">
+                            <button type="button" id="phone_country" x-on:click="open = ! open; $nextTick(() => open && $refs.search.focus())"
+                                    class="field-input flex h-full w-28 items-center gap-2 sm:w-32" aria-haspopup="listbox" x-bind:aria-expanded="open"
+                                    aria-label="{{ __('Country code') }}: {{ $selectedPhoneCountry['name'] ?? '' }}">
+                                <img src="https://flagcdn.com/w40/{{ strtolower($phone_country) }}.png" alt="" width="20" height="15" class="h-[15px] w-5 shrink-0 rounded-sm object-cover ring-1 ring-black/10">
+                                <span class="font-medium text-ink">{{ $selectedPhoneCountry['dial'] ?? '' }}</span>
+                                <x-glyph name="chevron-down" class="ml-auto size-4 shrink-0 text-muted" />
+                            </button>
+                            <div x-cloak x-show="open" x-transition.opacity class="absolute left-0 top-full z-30 mt-1 w-72 overflow-hidden rounded-xl border border-silver bg-white shadow-lg">
+                                <div class="border-b border-silver/60 p-2">
+                                    <input x-ref="search" x-model="search" type="search" placeholder="{{ __('Search a country or code') }}" class="field-input py-2 text-sm" aria-label="{{ __('Search a country or code') }}">
+                                </div>
+                                <ul class="max-h-64 overflow-y-auto py-1" role="listbox" aria-label="{{ __('Country code') }}">
+                                    @foreach ($this->phoneCountries as $code => $country)
+                                        <li wire:key="dial-{{ $code }}" role="option" aria-selected="{{ $code === $phone_country ? 'true' : 'false' }}"
+                                            data-search="{{ mb_strtolower($country['name'].' '.$country['dial'].' '.$code) }}"
+                                            x-show="! search || $el.dataset.search.includes(search.toLowerCase())">
+                                            <button type="button" wire:click="$set('phone_country', '{{ $code }}')" x-on:click="open = false; search = ''"
+                                                    @class(['flex w-full items-center gap-3 px-3 py-2 text-left text-sm hover:bg-pearl', 'bg-royal-50 font-semibold text-royal' => $code === $phone_country])>
+                                                <img src="https://flagcdn.com/w40/{{ strtolower($code) }}.png" alt="" width="20" height="15" loading="lazy" class="h-[15px] w-5 shrink-0 rounded-sm object-cover ring-1 ring-black/10">
+                                                <span class="min-w-0 flex-1 truncate">{{ $country['name'] }}</span>
+                                                <span class="shrink-0 text-muted">{{ $country['dial'] }}</span>
+                                            </button>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        </div>
                         <input id="phone" type="tel" inputmode="tel" wire:model.blur="phone" autocomplete="tel-national" placeholder="90 12 34 56" class="field-input min-w-0 flex-1" required>
                     </div>
                     @error('phone_country') <p class="field-error">{{ $message }}</p> @enderror
@@ -236,25 +259,31 @@
                             </span>
                         </span>
                     </label>
-                    <label @class([
-                        'flex cursor-pointer gap-4 rounded-2xl border p-5 transition',
-                        'border-royal bg-royal-50 ring-1 ring-royal' => ! $paysOnline,
-                        'border-silver/70 hover:border-royal/50' => $paysOnline,
-                    ])>
-                        <input type="radio" wire:model.live="payment_option" value="later" class="mt-1 accent-royal">
-                        <span class="text-sm">
-                            <span class="block font-semibold text-navy">{{ $isInternational ? __('Pay after confirmation') : ($isPickup ? __('Pay at pickup') : __('Pay on delivery')) }}</span>
-                            <span class="mt-1 block text-muted">{{ $isInternational ? __('We confirm your order on WhatsApp and send you the payment details before shipping.') : __('We confirm your order on WhatsApp during opening hours.') }}</span>
-                        </span>
-                    </label>
+                    @if ($canPayLater)
+                        <label @class([
+                            'flex cursor-pointer gap-4 rounded-2xl border p-5 transition',
+                            'border-royal bg-royal-50 ring-1 ring-royal' => ! $paysOnline,
+                            'border-silver/70 hover:border-royal/50' => $paysOnline,
+                        ])>
+                            <input type="radio" wire:model.live="payment_option" value="later" class="mt-1 accent-royal">
+                            <span class="text-sm">
+                                <span class="block font-semibold text-navy">{{ $isPickup ? __('Pay at pickup') : __('Pay after confirmation') }}</span>
+                                <span class="mt-1 block text-muted">{{ match (true) {
+                                    $isPickup => __('We confirm your order on WhatsApp during opening hours.'),
+                                    $isInternational => __('We confirm your order on WhatsApp and send you the payment details before shipping.'),
+                                    default => __('We confirm your order and the delivery fee on WhatsApp, then send you the payment details before delivery.'),
+                                } }}</span>
+                            </span>
+                        </label>
+                    @endif
                 </fieldset>
                 @error('payment_option') <p class="field-error">{{ $message }}</p> @enderror
             @else
                 <div class="mt-6 flex gap-4 rounded-2xl border border-royal/20 bg-royal-50 p-5">
                     <x-glyph name="sparkles" class="size-6 text-royal" />
                     <div class="text-sm">
-                        <p class="font-semibold text-navy">{{ __('Pay on delivery or at pickup') }}</p>
-                        <p class="mt-1 text-muted">{{ __('Place your order now: we confirm it on WhatsApp during opening hours. You pay on delivery or at pickup.') }}</p>
+                        <p class="font-semibold text-navy">{{ $isPickup ? __('Pay at pickup') : __('Pay after confirmation') }}</p>
+                        <p class="mt-1 text-muted">{{ $isPickup ? __('Place your order now: we confirm it on WhatsApp during opening hours, and you pay when you pick it up.') : __('Place your order now: we confirm it on WhatsApp and send you the payment details before delivery.') }}</p>
                     </div>
                 </div>
             @endif

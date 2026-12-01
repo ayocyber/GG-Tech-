@@ -330,7 +330,7 @@
             <div class="border-t border-white/10">
                 <div class="container-page flex flex-col gap-2 py-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
                     <p>© {{ now()->year }} Great God Technology (GG-TECH). {{ __('All rights reserved.') }}</p>
-                    <p>{{ $displayCurrency->isFcfa() ? (app(\App\Services\Payments\PaymentSettings::class)->canTakeOnlinePayments() ? __('Prices in FCFA. Pay online by mobile money or card, or on delivery.') : __('Prices in FCFA. Pay on delivery or at pickup.')) : __('Prices converted from FCFA at today’s rate. You pay in FCFA.') }}</p>
+                    <p>{{ $displayCurrency->isFcfa() ? (app(\App\Services\Payments\PaymentSettings::class)->canTakeOnlinePayments() ? __('Prices in FCFA. Pay online by mobile money or card, or at pickup.') : __('Prices in FCFA. Pay at pickup or after confirmation.')) : __('Prices converted from FCFA at today’s rate. You pay in FCFA.') }}</p>
                 </div>
             </div>
         </footer>

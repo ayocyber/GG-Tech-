@@ -42,7 +42,7 @@ class OrdersTable
                 TextColumn::make('payment_status')
                     ->label(__('Payment'))
                     ->badge()
-                    ->placeholder(__('On delivery / pickup')),
+                    ->placeholder(__('At pickup / after confirmation')),
             ])
             ->filters([
                 SelectFilter::make('status')->label(__('Status'))->options(OrderStatus::class),

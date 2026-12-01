@@ -17,7 +17,7 @@
                 <p class="mt-3 text-muted">
                     {{ $order->payment_status === PaymentStatus::Pending
                         ? __('If you have just confirmed the payment on your phone, refresh this page in a moment. Otherwise, try again.')
-                        : __('No money was taken. Your order :number is saved: you can try again, or confirm it on WhatsApp and pay on delivery or at pickup.', ['number' => $order->number]) }}
+                        : __('No money was taken. Your order :number is saved: you can try again, or confirm it on WhatsApp and we will help you pay.', ['number' => $order->number]) }}
                 </p>
                 <div class="mt-8 flex flex-wrap justify-center gap-3">
                     <form method="POST" action="{{ route('payments.retry', ['order' => $order, 'key' => $order->paymentKey()]) }}">
@@ -80,8 +80,9 @@
                         <li>{{ $order->fulfilment === FulfilmentMethod::Pickup ? __('We tell you when your order is ready for pickup.') : __('We agree on the delivery time with you.') }}</li>
                         <li>{{ match (true) {
                             $order->isInternational() => __('We send you the payment details on WhatsApp before shipping.'),
-                            $order->paysOnline() => __('You pay online, or on delivery or at pickup.'),
-                            default => __('You pay on delivery or at pickup.'),
+                            $order->paysOnline() => __('You pay online.'),
+                            $order->fulfilment === FulfilmentMethod::Pickup => __('You pay when you pick up your order.'),
+                            default => __('We send you the payment details on WhatsApp before delivery.'),
                         } }}</li>
                     @endif
                 </ol>

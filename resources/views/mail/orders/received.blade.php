@@ -26,7 +26,11 @@
 {{ __('Confirm on WhatsApp') }}
 </x-mail::button>
 
-{{ $order->isInternational() ? __('We send you the payment details on WhatsApp before shipping.') : __('You pay on delivery or at pickup.') }}
+{{ match (true) {
+    $order->isInternational() => __('We send you the payment details on WhatsApp before shipping.'),
+    $order->fulfilment === \App\Enums\FulfilmentMethod::Pickup => __('You pay when you pick up your order.'),
+    default => __('We send you the payment details on WhatsApp before delivery.'),
+} }}
 
 {{ config('app.name') }} — {{ __('Technology · Solutions · Trust') }}
 </x-mail::message>

@@ -72,7 +72,7 @@ class PaymentSettingsPage extends Page
                     ->schema([
                         Toggle::make('online_enabled')
                             ->label(__('Offer online payment at checkout'))
-                            ->helperText(__('When off, customers pay at pickup or on delivery.'))
+                            ->helperText(__('When off, customers pay at pickup, or after our team confirms the order and sends the payment details.'))
                             ->inline(false),
                         Select::make('provider')
                             ->label(__('Active gateway'))

@@ -105,13 +105,31 @@ class CheckoutForm extends Component
     }
 
     /**
-     * Switching to a delivery our team still has to price falls back to paying on delivery.
+     * Keeps the payment choice valid as the delivery changes: a delivery our team still has to price
+     * is paid after confirmation, and a priced delivery in Togo is paid online.
      */
     public function updated(): void
     {
-        if ($this->payment_option === self::PayOnline && $this->deliveryFeeIsPending(app(Cart::class))) {
+        $cart = app(Cart::class);
+
+        if ($this->payment_option === self::PayOnline && $this->deliveryFeeIsPending($cart)) {
             $this->payment_option = self::PayLater;
         }
+
+        if ($this->payment_option === self::PayLater && ! $this->canPayLater($cart)) {
+            $this->payment_option = self::PayOnline;
+        }
+    }
+
+    /**
+     * There is no payment on delivery: customers pay at pickup, online, or, when the total
+     * is not known yet or online payment is off, after our team confirms the order.
+     */
+    protected function canPayLater(Cart $cart): bool
+    {
+        return $this->fulfilment !== FulfilmentMethod::Delivery->value
+            || ! $this->onlinePaymentsEnabled
+            || $this->deliveryFeeIsPending($cart);
     }
 
     #[Computed]
@@ -275,7 +293,11 @@ class CheckoutForm extends Component
                 Rule::in($this->onlinePaymentsEnabled ? [self::PayOnline, self::PayLater] : [self::PayLater]),
                 function (string $attribute, string $value, Closure $fail) {
                     if ($value === self::PayOnline && $this->deliveryFeeIsPending(app(Cart::class))) {
-                        $fail(__('Online payment opens once our team has confirmed the delivery fee. Choose to pay on delivery for now.'));
+                        $fail(__('Online payment opens once our team has confirmed the delivery fee. Choose to pay after confirmation for now.'));
+                    }
+
+                    if ($value === self::PayLater && ! $this->canPayLater(app(Cart::class))) {
+                        $fail(__('Deliveries in Togo are paid online. Choose online payment, or pick up your order in store and pay there.'));
                     }
                 },
             ],
@@ -354,6 +376,7 @@ class CheckoutForm extends Component
             'shopLocations' => ShopLocation::listed(),
             'canPayOnline' => $this->onlinePaymentsEnabled && ! $this->deliveryFeeIsPending($cart),
             'paysOnline' => $this->payment_option === self::PayOnline,
+            'canPayLater' => $this->canPayLater($cart),
         ]);
     }
 }

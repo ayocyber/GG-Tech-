@@ -49,7 +49,6 @@ class OrderResource extends Resource
     {
         return [
             'pending' => __('Pending'),
-            'cash_on_delivery' => __('Cash on delivery'),
             'paid_at_pickup' => __('Paid at pickup'),
             'mobile_money' => __('Mobile Money'),
             'bank_transfer' => __('Bank transfer'),

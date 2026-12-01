@@ -69,7 +69,7 @@ it('keeps paying at pickup available alongside online payment', function () {
     expect(Order::query()->sole()->paysOnline())->toBeFalse();
 });
 
-it('falls back to paying on delivery when the delivery fee still has to be confirmed', function () {
+it('falls back to paying after confirmation when the delivery fee still has to be confirmed', function () {
     $zone = DeliveryZone::factory()->quoted()->create();
     $product = Product::factory()->priced()->create();
     app(Cart::class)->add($product->variants->first());
@@ -120,4 +120,32 @@ it('tells visitors they can pay online instead of announcing it as coming soon',
     $this->get('/fr/checkout')
         ->assertSee('Payez en ligne par mobile money ou carte')
         ->assertDontSee('bientôt disponible');
+});
+
+it('has no payment on delivery: a priced delivery in Togo is paid online', function () {
+    $zone = DeliveryZone::factory()->create(['fee' => 2000]);
+    $product = Product::factory()->priced()->create();
+    app(Cart::class)->add($product->variants->first());
+
+    onlineCheckout()
+        ->set('payment_option', CheckoutForm::PayLater)
+        ->set('fulfilment', 'delivery')
+        ->set('delivery_zone_id', $zone->id)
+        ->assertSet('payment_option', CheckoutForm::PayOnline)
+        ->assertDontSee('Payer à la livraison')
+        ->set('payment_option', CheckoutForm::PayLater)
+        ->assertSet('payment_option', CheckoutForm::PayOnline);
+});
+
+it('still lets customers pay at pickup', function () {
+    $product = Product::factory()->priced()->create();
+    app(Cart::class)->add($product->variants->first());
+
+    onlineCheckout()
+        ->assertSee('Payer au retrait')
+        ->set('payment_option', CheckoutForm::PayLater)
+        ->call('placeOrder')
+        ->assertHasNoErrors();
+
+    expect(Order::query()->sole()->paysOnline())->toBeFalse();
 });
