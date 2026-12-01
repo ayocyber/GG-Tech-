@@ -120,7 +120,15 @@ it('shows the right action on each product card', function (Closure $makeProduct
     ],
     'price on request' => [
         fn () => Product::factory()->priceOnRequest()->create(),
-        'Voir le produit',
-        ['Ajouter au panier', 'Choisir les options'],
+        'Demander le prix sur WhatsApp',
+        ['Ajouter au panier', 'Choisir les options', 'Voir le produit'],
     ],
 ]);
+
+it('sends a price request on WhatsApp with the link to the product', function () {
+    $product = Product::factory()->priceOnRequest()->create(['slug' => 'boost-usb']);
+
+    $this->get(route('shop'))
+        ->assertSee('https://wa.me/', false)
+        ->assertSee(rawurlencode(route('products.show', $product)), false);
+});

@@ -72,6 +72,11 @@
                 <x-glyph name="cart" class="hidden size-4 shrink-0 sm:block" />
                 {{ $product->hasVariantChoice() ? __('Choose options') : __('Add to cart') }}
             </button>
+        @elseif ($product->price_on_request)
+            <a href="{{ \App\Support\WhatsApp::priceRequest($product) }}" target="_blank" rel="noopener" class="btn-outline relative z-10 w-full px-2 py-2.5 text-xs sm:text-sm">
+                <x-glyph name="chat" class="hidden size-4 shrink-0 sm:block" />
+                {{ __('Ask for the price on WhatsApp') }}
+            </a>
         @else
             <a href="{{ route('products.show', $product) }}" class="btn-outline relative z-10 w-full px-2 py-2.5 text-xs sm:text-sm">
                 {{ __('View product') }}
