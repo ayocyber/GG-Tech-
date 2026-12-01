@@ -46,14 +46,12 @@ class ProductResource extends Resource
 
     public static function getNavigationBadge(): ?string
     {
-        $count = Product::query()->where('needs_review', true)->count();
-
-        return $count > 0 ? (string) $count : null;
+        return (string) Product::query()->published()->count();
     }
 
     public static function getNavigationBadgeTooltip(): ?string
     {
-        return __('Products to review');
+        return __('Products on the site');
     }
 
     public static function form(Schema $schema): Schema

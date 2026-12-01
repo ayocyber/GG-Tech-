@@ -9,6 +9,7 @@ use App\Filament\Resources\Categories\Pages\ManageCategories;
 use App\Filament\Resources\Orders\Pages\EditOrder;
 use App\Filament\Resources\Products\Pages\EditProduct;
 use App\Filament\Resources\Products\Pages\ListProducts;
+use App\Filament\Resources\Products\ProductResource;
 use App\Filament\Widgets\StoreStatsOverview;
 use App\Models\Category;
 use App\Models\DeliveryZone;
@@ -286,4 +287,11 @@ it('shows staff how many products are live on the site', function () {
 
     Livewire::test(StoreStatsOverview::class)
         ->assertSeeInOrder(['Produits sur le site', '3', '2 brouillons non affichés']);
+});
+
+it('shows the number of products on the site next to Products in the menu', function () {
+    Product::factory()->count(3)->priced()->create();
+    Product::factory()->priced()->create(['status' => 'draft', 'needs_review' => true]);
+
+    expect(ProductResource::getNavigationBadge())->toBe('3');
 });
