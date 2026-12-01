@@ -211,7 +211,7 @@
 
     <div class="callout info" style="margin-top:18pt">
         <strong>How the store works in one paragraph</strong>
-        Customers browse the catalogue in French or English and see prices in FCFA, euros or dollars. They order online (or on WhatsApp), choose in-store pickup, delivery in Togo or international delivery, and pay at pickup, on delivery, or online with FedaPay. Every order lands in the admin panel, where your team confirms it, prepares it and marks it delivered. Payment is always charged in FCFA.
+        Customers browse the catalogue in French or English and see prices in FCFA, euros or dollars. They order online (or on WhatsApp), choose in-store pickup, delivery in Togo or international delivery, and pay online with FedaPay, at pickup, or after the team confirms the order. Every order lands in the admin panel, where your team confirms it, prepares it and marks it delivered. Payment is always charged in FCFA.
     </div>
 </section>
 
@@ -233,7 +233,7 @@
 
     <div class="callout danger avoid-break">
         <strong>Keep the admin password private</strong>
-        Anyone with this password can change prices, see customer details and change the payment settings. Never send it on WhatsApp groups or by email. There is no "change my password" button in the panel yet: to change it, contact support (section 13) and it is done in a few minutes.
+        Anyone with this password can change prices, see customer details and change the payment settings. Never send it on WhatsApp groups or by email. Change it after your first sign-in, and whenever someone leaves the team (section 1.4).
     </div>
 
     <h3>1.2 The menu</h3>
@@ -242,7 +242,7 @@
         <tr><th style="width:24%">Group</th><th style="width:30%">Menu item</th><th>What it is for</th></tr>
         <tr><td rowspan="2"><b>Sales</b> <span style="color:var(--muted)">(Ventes)</span></td><td>Orders</td><td>Customer orders. The red number is new orders still to confirm.</td></tr>
         <tr><td>Quote Requests</td><td>Quote requests from companies and resellers. The number is new requests.</td></tr>
-        <tr><td rowspan="3"><b>Catalogue</b></td><td>Products</td><td>All products, prices, photos. The number is products marked "Needs review".</td></tr>
+        <tr><td rowspan="3"><b>Catalogue</b></td><td>Products</td><td>All products, prices, photos. The number is how many products are on the site.</td></tr>
         <tr><td>Categories</td><td>Shop sections such as Original toners, Printers, Networking.</td></tr>
         <tr><td>Brands</td><td>HP, Canon, Epson and so on.</td></tr>
         <tr><td rowspan="5"><b>Settings</b> <span style="color:var(--muted)">(Paramètres)</span></td><td>International delivery</td><td>Countries you deliver to outside Togo, with their fees.</td></tr>
@@ -257,12 +257,22 @@
     <ul>
         <li><b>Switch the admin to French or English</b> (<span class="ui">Français</span> / <span class="ui">English</span>). This only changes the admin panel for you, not the public website.</li>
         <li>Choose a <b>light, dark or automatic</b> theme (sun, moon and screen icons).</li>
+        <li>Open your <b>profile</b> by clicking your name at the top of the menu (section 1.4).</li>
         <li><span class="ui">Sign out</span>. Always sign out on a shared computer.</li>
     </ul>
     <figure>
         <img src="img/19-user-menu.jpg" alt="User menu with language and sign out">
         <figcaption><b>Figure 2.</b> The user menu, top right: theme, language switch and sign out. This manual uses the English labels.</figcaption>
     </figure>
+    <h3>1.4 Changing your password</h3>
+    <div class="steps">
+        <div class="step"><div>Click the round initials button at the top right, then click <b>your name</b> to open your profile.</div></div>
+        <div class="step"><div>Type the <b>new password</b> twice, then your <b>current password</b> to confirm it is you.</div></div>
+        <div class="step"><div>Click <span class="ui">Save changes</span>. Use the new password the next time you sign in.</div></div>
+    </div>
+    <p>The profile page also lets you change the name and email address of your account. Use a password of at least 12 characters that you do not use anywhere else.</p>
+
+    <h3>1.5 Searching</h3>
     <p>The <span class="ui">Search</span> box at the top jumps straight to an order or quote by its number, such as <code>GG-1041</code> or <code>Q-2010</code>. To find an order by customer name or phone, use the search box on the Orders page instead.</p>
 </section>
 
@@ -308,17 +318,17 @@
         <tr><td><span class="pill p-blue">New</span></td><td>Just placed by the customer. Nobody has checked it yet.</td><td>Check stock and details, contact the customer if needed, then set <b>Confirmed</b>.</td></tr>
         <tr><td><span class="pill p-indigo">Confirmed</span></td><td>Stock checked and the customer has agreed (price, delivery fee, time).</td><td>Prepare and pack the items.</td></tr>
         <tr><td><span class="pill p-amber">Ready</span></td><td>Packed. Waiting for pickup at the shop, or for the delivery rider.</td><td>Hand over to the customer or the rider.</td></tr>
-        <tr><td><span class="pill p-green">Delivered</span></td><td>The customer has the goods (and has paid, if paying on delivery or pickup).</td><td>Nothing more. The order is finished.</td></tr>
+        <tr><td><span class="pill p-green">Delivered</span></td><td>The customer has the goods (and has paid, if paying at pickup or after confirmation).</td><td>Nothing more. The order is finished.</td></tr>
         <tr><td><span class="pill p-gray">Cancelled</span></td><td>The order will not go ahead (customer cancelled, item unavailable, no answer).</td><td>Tell the customer. If they paid online, arrange the refund in FedaPay.</td></tr>
     </table>
 
     <h3>3.3 Payment states</h3>
     <table>
         <tr><th style="width:26%">Shown as</th><th>Meaning</th></tr>
-        <tr><td><span class="pill p-gray">On delivery / pickup</span></td><td>The customer will pay in cash or mobile money when they collect or receive the order. Collect the money before marking <b>Delivered</b>.</td></tr>
+        <tr><td><span class="pill p-gray">At pickup / after confirmation</span></td><td>The customer pays at the shop when collecting the order, or, when the team had to confirm the order first (delivery fee on quote, international order), after you send the payment details on WhatsApp. Collect the money before marking <b>Delivered</b>. There is no payment on delivery.</td></tr>
         <tr><td><span class="pill p-amber">Awaiting payment</span></td><td>The customer chose to pay online but has not finished paying yet. Do not prepare the order until it shows <b>Paid online</b>, unless you agree otherwise with the customer.</td></tr>
         <tr><td><span class="pill p-green">Paid online</span></td><td>FedaPay confirmed the payment. The money is in the GG-TECH FedaPay account.</td></tr>
-        <tr><td><span class="pill p-red">Payment expired</span> / <span class="pill p-red">Payment cancelled</span></td><td>The online payment was abandoned or refused. No money was taken. Contact the customer: they can order again or pay on delivery.</td></tr>
+        <tr><td><span class="pill p-red">Payment expired</span> / <span class="pill p-red">Payment cancelled</span></td><td>The online payment was abandoned or refused. No money was taken. Contact the customer: they can try again, or pay at pickup.</td></tr>
     </table>
     <div class="callout ok avoid-break">
         <strong>Paid online is set automatically</strong>
@@ -345,7 +355,7 @@
     </figure>
     <ul>
         <li><b>Status</b>: move the order along (New, Confirmed, Ready, Delivered, or Cancelled).</li>
-        <li><b>Payment</b>: how the customer is paying. Change it if they switch, for example from cash on delivery to mobile money at pickup.</li>
+        <li><b>Payment</b>: how the customer is paying. Change it if they switch, for example to mobile money at pickup.</li>
         <li><b>Delivery fee</b>: leave empty until you know the fee. Once you enter it, the order total is recalculated automatically. Agree the fee with the customer first.</li>
     </ul>
     <p>Click <span class="ui">Save changes</span>.</p>
@@ -611,7 +621,7 @@
     </div>
     <div class="callout warn avoid-break">
         <strong>If online payment causes problems</strong>
-        Turn off <span class="ui">Offer online payment at checkout</span>. Customers can still order and pay at pickup or on delivery while the problem is fixed. Past payments are not affected.
+        Turn off <span class="ui">Offer online payment at checkout</span>. Customers can still order and pay at pickup, or after your team confirms the order, while the problem is fixed. Past payments are not affected.
     </div>
     <p><b>Refunds</b> are made in the FedaPay dashboard, not in the GG-TECH admin. After refunding, set the order to <b>Cancelled</b>.</p>
     <p><b>PayGate Global</b> (Flooz, T-Money) is available as a backup gateway. It needs its own API key and the callback address <code>https://ggtechstore.com/paygate/callback</code>.</p>
@@ -652,7 +662,7 @@
 
     <h3>First week after launch</h3>
     <ul class="check">
-        <li>Change the admin password (ask support)</li>
+        <li>Change the admin password from your profile (section 1.4)</li>
         <li>Replace the placeholder delivery zone fees with real fees</li>
         <li>Fill in the second shop's details in Store settings</li>
         <li>Add the countries you deliver to abroad, with fees</li>
@@ -681,7 +691,7 @@
         <dd>Either the country is not enabled under International delivery, or a product in their cart is "Togo only".</dd>
 
         <dt>We are not receiving order emails.</dt>
-        <dd>Check <b>Email (receives orders)</b> in Store settings and your spam folder. Sending emails needs an email service set up on the server; if it is still not working, contact support. Orders are always saved in the admin even when an email fails.</dd>
+        <dd>Check <b>Email (receives orders)</b> in Store settings and your spam folder. Emails are sent from orders@ggtechstore.com; if they still do not arrive, contact support. Orders are always saved in the admin even when an email fails.</dd>
 
         <dt>Can I delete an order?</dt>
         <dd>No, and you should not need to. Set it to <b>Cancelled</b> instead, so your records stay complete.</dd>
@@ -690,7 +700,7 @@
         <dd>Refresh with Ctrl+F5. If it is still broken, take a screenshot and contact support.</dd>
 
         <dt>I forgot the admin password.</dt>
-        <dd>Contact support. For security, passwords are reset by the developer, not by email.</dd>
+        <dd>Ask another staff member with an admin account, or contact support. For security, passwords are not reset by email.</dd>
     </dl>
 </section>
 
@@ -700,7 +710,7 @@
     <p class="section-lead">For the GG-TECH manager, the developer, or whoever looks after the website technically. No passwords or keys are written in this manual.</p>
 
     <h3>13.1 Getting help</h3>
-    <p>For anything this manual does not cover (password resets, new staff accounts, website changes or errors), contact ImpactDev support. Please include the <b>order or product</b> concerned, <b>what you did</b>, <b>what you expected</b> and a <b>screenshot</b>.</p>
+    <p>For anything this manual does not cover (new staff accounts, website changes or errors), contact ImpactDev support. Please include the <b>order or product</b> concerned, <b>what you did</b>, <b>what you expected</b> and a <b>screenshot</b>.</p>
 
     <h3>13.2 Technical summary</h3>
     <table>
@@ -711,14 +721,14 @@
         <tr><td>PayGate callback</td><td><code>https://ggtechstore.com/paygate/callback</code></td></tr>
         <tr><td>Software</td><td>Laravel 13, Filament 5 admin, Livewire, Tailwind CSS, PHP 8.4</td></tr>
         <tr><td>Database</td><td>MySQL, database <code>ggtech</code></td></tr>
-        <tr><td>Hosting</td><td>Ubuntu 24.04 server with Nginx and PHP 8.4 FPM, shared temporarily with another site. A dedicated server is planned.</td></tr>
+        <tr><td>Hosting</td><td>Ubuntu 24.04 server with Nginx, PHP 8.4 FPM and MySQL. Emails through Resend, sent by a background worker managed by Supervisor.</td></tr>
         <tr><td>App folder</td><td><code>/var/www/ggtech/current</code> (releases in <code>releases/</code>; <code>.env</code>, <code>storage</code> and product photos <code>media</code> in <code>shared/</code>)</td></tr>
         <tr><td>SSL certificate</td><td>Let's Encrypt, renews automatically</td></tr>
         <tr><td>Source code</td><td>GitHub repository <code>ayocyber/GG-Tech-</code>, branch <code>main</code></td></tr>
     </table>
 
     <h3>13.3 Deploying an update</h3>
-    <p>The server has only 1 GB of memory, so the website is <b>built on a developer computer</b> and only the finished files are uploaded. The script <code>/var/www/ggtech/deploy.sh</code> on the server does the rest.</p>
+    <p>The website is <b>built on a developer computer</b> and only the finished files are uploaded, which keeps the server fast and the update quick. The script <code>/var/www/ggtech/deploy.sh</code> on the server does the rest.</p>
     <div class="steps">
         <div class="step"><div><b>Build locally</b> from a clean copy of <code>main</code>: <code>git archive main | tar -x -C build/</code>, then in <code>build/</code> run <code>composer install --no-dev --optimize-autoloader</code>, <code>npm ci &amp;&amp; npm run build</code>, and delete <code>node_modules</code>. Check <code>vite.config.js</code> for unexpected code before running npm.</div></div>
         <div class="step"><div><b>Package and upload</b>: <code>tar -czf ggtech-&lt;commit&gt;.tar.gz -C build .</code>, then copy it to <code>/tmp/</code> on the server with <code>scp</code>.</div></div>
@@ -732,11 +742,6 @@
     </div>
     <p><b>Rolling back</b>: point <code>current</code> at the previous folder in <code>releases/</code> (<code>ln -sfn /var/www/ggtech/releases/&lt;previous&gt; /var/www/ggtech/current</code>), then <code>sudo systemctl reload php8.4-fpm</code>. Only do this when the newer release added no database migrations.</p>
 
-    <h3>13.4 Not set up yet</h3>
-    <ul>
-        <li><b>Outgoing email</b>: order and payment emails need a mail service (Resend or SMTP) with an address on <code>ggtechstore.com</code>.</li>
-        <li><b>Self-service password change</b> for staff.</li>
-    </ul>
 
     <div class="callout ok" style="margin-top:20pt">
         <strong>Thank you</strong>

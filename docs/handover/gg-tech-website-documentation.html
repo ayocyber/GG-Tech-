@@ -208,7 +208,7 @@
         <li><span class="n">01</span><a href="#s1">Project summary</a><span class="d">Scope, numbers, addresses</span></li>
         <li><span class="n">02</span><a href="#s2">The online store</a><span class="d">Home, catalogue, products, cart</span></li>
         <li><span class="n">03</span><a href="#s3">Ordering and delivery</a><span class="d">Pickup, Togo, international</span></li>
-        <li><span class="n">04</span><a href="#s4">Payments</a><span class="d">FedaPay, pay on delivery</span></li>
+        <li><span class="n">04</span><a href="#s4">Payments</a><span class="d">FedaPay, pay at pickup</span></li>
         <li><span class="n">05</span><a href="#s5">Business quotes and WhatsApp</a><span class="d">Companies, resellers, chat</span></li>
         <li><span class="n">06</span><a href="#s6">Languages and currencies</a><span class="d">French, English, 4 currencies</span></li>
         <li><span class="n">07</span><a href="#s7">Emails and notifications</a><span class="d">What is sent and when</span></li>
@@ -224,7 +224,7 @@
 <!-- ============ 1 ============ -->
 <section id="s1">
     <h2><span class="num">01</span>Project summary</h2>
-    <p class="section-lead">A bilingual online store for GG-TECH, where customers in Togo and abroad can browse the catalogue, order, and pay online or on delivery.</p>
+    <p class="section-lead">A bilingual online store for GG-TECH, where customers in Togo and abroad can browse the catalogue, order, and pay online or at pickup.</p>
 
     <div class="stats">
         <div class="stat"><b>224</b><span>products in the catalogue</span></div>
@@ -238,7 +238,7 @@
         <li>A complete online store at <b>ggtechstore.com</b>, in French and English, on computers and phones.</li>
         <li>A catalogue of 224 products in 8 categories and 31 brands, with original and premium compatible toners.</li>
         <li>Cart and checkout with in-store pickup, delivery in Togo by zone, and international delivery to chosen countries.</li>
-        <li>Online payment by mobile money and card through <b>FedaPay</b>, plus pay at pickup or on delivery.</li>
+        <li>Online payment by mobile money and card through <b>FedaPay</b>, plus payment at pickup.</li>
         <li>Business quote requests for companies and resellers, and WhatsApp ordering and support throughout.</li>
         <li>Prices shown in FCFA, euros, US dollars or naira, always charged in FCFA.</li>
         <li>An admin panel to manage orders, quotes, products, photos, delivery, exchange rates, payments and store details.</li>
@@ -311,8 +311,12 @@
     <h3>3.1 Contact details</h3>
     <ul>
         <li>First name, last name and email.</li>
-        <li>Phone (WhatsApp) with a <b>country code list for every country</b> (Togo +228 by default). The code switches automatically to the delivery country for orders abroad, and pasted international numbers are recognised.</li>
+        <li>Phone (WhatsApp) with a <b>searchable country code list with flags for every country</b> (Togo +228 by default). The code cannot be typed over, switches automatically to the delivery country for orders abroad, and pasted international numbers are recognised.</li>
     </ul>
+    <figure style="max-width:120mm">
+        <img src="img/f11-phone-flags.jpg" alt="Country code picker with flags">
+        <figcaption><b>Figure 5.</b> The country code picker at checkout.</figcaption>
+    </figure>
 
     <h3>3.2 Delivery options</h3>
     <table>
@@ -330,7 +334,7 @@
 <!-- ============ 4 ============ -->
 <section id="s4" style="break-before:page">
     <h2><span class="num">04</span>Payments</h2>
-    <p class="section-lead">Customers can pay online straight away, or pay at pickup or on delivery. All payments are in FCFA.</p>
+    <p class="section-lead">Customers pay online straight away, or at pickup. All payments are in FCFA.</p>
 
     <h3>4.1 Online payment with FedaPay</h3>
     <ul>
@@ -345,11 +349,11 @@
         International card payments depend on FedaPay activating them on the GG-TECH account. Once FedaPay activates them, they appear on the website automatically, with no change needed to the website.
     </div>
 
-    <h3>4.2 Pay later</h3>
+    <h3>4.2 Pay at pickup, and pay after confirmation</h3>
     <ul>
-        <li><b>Pay at pickup</b> or <b>pay on delivery</b> in Togo, in cash or mobile money.</li>
-        <li>For orders abroad, <b>pay after confirmation</b>: the team confirms on WhatsApp and sends payment details before shipping.</li>
-        <li>If a delivery fee still has to be confirmed by the team, the customer pays later, so nobody is charged before the final total is known.</li>
+        <li><b>Pay at pickup</b>: customers collecting in store can pay at the shop, in cash or mobile money.</li>
+        <li><b>Deliveries in Togo are paid online.</b> There is no payment on delivery.</li>
+        <li><b>Pay after confirmation</b> is offered only when the total is not known yet (a delivery zone or heavy item whose fee the team confirms) and for orders abroad: the team confirms on WhatsApp and sends the payment details before delivery or shipping, so nobody is charged before the final total is known.</li>
     </ul>
 
     <h3>4.3 Backup gateway</h3>
@@ -361,8 +365,8 @@
     <h2><span class="num">05</span>Business quotes and WhatsApp</h2>
     <p class="section-lead">Many GG-TECH customers are companies and resellers buying in volume, and many prefer WhatsApp.</p>
     <div class="grid-2">
-        <figure><img src="img/f07-quote.jpg" alt="Business quote page"><figcaption><b>Figure 5.</b> Business quote request.</figcaption></figure>
-        <figure><img src="img/f08-store.jpg" alt="Our shop page"><figcaption><b>Figure 6.</b> "Our shop" page with address, hours and directions.</figcaption></figure>
+        <figure><img src="img/f07-quote.jpg" alt="Business quote page"><figcaption><b>Figure 6.</b> Business quote request.</figcaption></figure>
+        <figure><img src="img/f08-store.jpg" alt="Our shop page"><figcaption><b>Figure 7.</b> "Our shop" page with address, hours and directions.</figcaption></figure>
     </div>
     <h3>5.1 Business quotes</h3>
     <ul>
@@ -409,7 +413,7 @@
         <tr><td>An online payment succeeds</td><td>Payment confirmation</td><td>Payment received alert</td></tr>
         <tr><td>A quote is requested</td><td>Request received confirmation</td><td>New quote alert</td></tr>
     </table>
-    <p>Emails are sent in the background by a dedicated process on the server, so customers never wait for them at checkout. Orders are always saved even if an email fails.</p>
+    <p>Emails are sent in the background by a separate process on the server, so customers never wait for them at checkout. Orders are always saved even if an email fails.</p>
 </section>
 
 <!-- ============ 8 ============ -->
@@ -419,6 +423,7 @@
     <div class="grid-2">
         <div class="card"><h4>Sales</h4><ul>
             <li>Dashboard with orders to process, sales this month, pending quotes</li>
+            <li>Each staff member manages their own profile and password</li>
             <li>Orders: statuses, payment state, delivery fee, WhatsApp</li>
             <li>Quote requests and their follow-up</li>
         </ul></div>
@@ -467,8 +472,8 @@
     <h2><span class="num">10</span>Mobile experience</h2>
     <p class="section-lead">Most customers shop from their phone. Every page adapts to small screens.</p>
     <div class="phones">
-        <figure><img src="img/f09-mobile-home.jpg" alt="Home page on a phone"><figcaption><b>Figure 7.</b> Home page on a phone.</figcaption></figure>
-        <figure><img src="img/f10-mobile-product.jpg" alt="Product page on a phone"><figcaption><b>Figure 8.</b> Product page on a phone.</figcaption></figure>
+        <figure><img src="img/f09-mobile-home.jpg" alt="Home page on a phone"><figcaption><b>Figure 8.</b> Home page on a phone.</figcaption></figure>
+        <figure><img src="img/f10-mobile-product.jpg" alt="Product page on a phone"><figcaption><b>Figure 9.</b> Product page on a phone.</figcaption></figure>
     </div>
 </section>
 
@@ -478,9 +483,9 @@
     <p class="section-lead">How the website runs, and what protects it.</p>
     <table>
         <tr><th style="width:30%">Area</th><th>What is in place</th></tr>
-        <tr><td>Hosting</td><td>Ubuntu 24.04 server with Nginx, PHP 8.4 and MySQL. This server is temporary; GG-TECH will move to a dedicated server.</td></tr>
+        <tr><td>Hosting</td><td>Ubuntu 24.04 server with Nginx, PHP 8.4 and MySQL.</td></tr>
         <tr><td>HTTPS</td><td>Let's Encrypt certificate for ggtechstore.com and www, renewed automatically. All visits are redirected to https://ggtechstore.com.</td></tr>
-        <tr><td>Admin access</td><td>Password-protected admin panel. Payment keys are encrypted in the database.</td></tr>
+        <tr><td>Admin access</td><td>Password-protected admin panel. Each staff member can change their own password from their profile. Payment keys are encrypted in the database.</td></tr>
         <tr><td>Payments</td><td>Card and mobile money details are entered only on FedaPay's secure page, never on the GG-TECH website. Each payment is checked with FedaPay before an order is marked paid.</td></tr>
         <tr><td>Emails</td><td>Resend, from a verified ggtechstore.com address, sent by a background process that restarts automatically.</td></tr>
         <tr><td>Product photos</td><td>Stored outside the code, so they survive updates. The original of each photo is kept to rebuild the watermarked copies.</td></tr>
@@ -488,28 +493,24 @@
         <tr><td>Quality</td><td>274 automated tests check checkout, payments, currencies, the admin panel, photos and SEO before each update.</td></tr>
         <tr><td>Source code</td><td>Kept in a private GitHub repository.</td></tr>
     </table>
-    <div class="callout warn avoid-break">
-        <strong>Recommended when moving to the dedicated server</strong>
-        Set up automatic daily database backups stored off the server, and move product photos to Cloudflare R2 storage.
-    </div>
 </section>
 
 <!-- ============ 12 ============ -->
 <section id="s12" style="break-before:page">
     <h2><span class="num">12</span>Delivery timeline</h2>
-    <p class="section-lead">Main stages of the project.</p>
+    <p class="section-lead">Main stages of the project, in order.</p>
     <table>
-        <tr><th style="width:20%">Date</th><th>Delivered</th></tr>
-        <tr><td>21 Oct 2026</td><td>Bilingual store: catalogue, cart, checkout, WhatsApp ordering, admin panel.</td></tr>
-        <tr><td>29 Oct 2026</td><td>Client feedback: original and compatible toners, two shops, white product photos, photo gallery.</td></tr>
-        <tr><td>2 Nov 2026</td><td>Quick add to cart, cart side panel, category row on shop pages.</td></tr>
-        <tr><td>5 Nov 2026</td><td>PayGate Global payments (Flooz, T-Money) with a test mode.</td></tr>
-        <tr><td>12 Nov 2026</td><td>November catalogue: 224 products in total.</td></tr>
-        <tr><td>20 Nov 2026</td><td>Products marked "Togo only" or "International".</td></tr>
-        <tr><td>25 Nov 2026</td><td>International delivery to enabled countries.</td></tr>
-        <tr><td>26 Nov 2026</td><td>Prices in FCFA, EUR and USD; FedaPay online payments (mobile money and cards) as the default gateway.</td></tr>
-        <tr><td>30 Nov 2026</td><td>Live on ggtechstore.com with HTTPS; admin manual delivered.</td></tr>
-        <tr><td>1 Dec 2026</td><td>Product photos restored and watermarked, Resend emails, checkout with first and last name and international phone codes, naira, online payment switched on, SEO.</td></tr>
+        <tr><th style="width:14%">Stage</th><th>Delivered</th></tr>
+        <tr><td>1</td><td>Bilingual store: catalogue, cart, checkout, WhatsApp ordering, admin panel.</td></tr>
+        <tr><td>2</td><td>Client feedback: original and compatible toners, two shops, white product photos, photo gallery.</td></tr>
+        <tr><td>3</td><td>Quick add to cart, cart side panel, category row on shop pages.</td></tr>
+        <tr><td>4</td><td>PayGate Global payments (Flooz, T-Money) with a test mode.</td></tr>
+        <tr><td>5</td><td>November catalogue: 224 products in total.</td></tr>
+        <tr><td>6</td><td>Products marked "Togo only" or "International".</td></tr>
+        <tr><td>7</td><td>International delivery to enabled countries.</td></tr>
+        <tr><td>8</td><td>Prices in FCFA, EUR and USD; FedaPay online payments (mobile money and cards) as the default gateway.</td></tr>
+        <tr><td>9</td><td>Live on ggtechstore.com with HTTPS; admin manual delivered.</td></tr>
+        <tr><td>10</td><td>Product photos restored and watermarked, Resend emails, checkout with first and last name and international phone codes, naira, online payment switched on, SEO.</td></tr>
     </table>
 </section>
 
@@ -521,7 +522,7 @@
         <div class="card">
             <h4>Settings in the admin</h4>
             <ul class="check">
-                <li>Change the admin password</li>
+                <li>Change the admin password from your profile</li>
                 <li>Replace the placeholder delivery zone fees</li>
                 <li>Fill in the second shop's details</li>
                 <li>Add more international countries if needed</li>
