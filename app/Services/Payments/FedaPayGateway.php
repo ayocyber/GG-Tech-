@@ -147,21 +147,18 @@ class FedaPayGateway implements PaymentGateway
     }
 
     /**
+     * The phone number is left out so FedaPay's page never narrows the choice to one country's operators.
+     *
      * @return array<string, mixed>|null
      */
     private static function customer(Order $order): ?array
     {
         $names = preg_split('/\s+/', trim($order->customer_name), 2) ?: [];
-        $digits = preg_replace('/\D/', '', $order->phone);
 
         return array_filter([
             'firstname' => $order->first_name ?: ($names[0] ?? null),
             'lastname' => $order->last_name ?: ($names[1] ?? $names[0] ?? null),
             'email' => $order->email,
-            // FedaPay needs the phone's country; only Togolese numbers are certain from the prefix.
-            'phone_number' => strlen($digits) === 11 && str_starts_with($digits, '228')
-                ? ['number' => '+'.$digits, 'country' => 'tg']
-                : null,
         ]) ?: null;
     }
 

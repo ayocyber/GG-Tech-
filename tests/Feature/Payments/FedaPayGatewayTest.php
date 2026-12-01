@@ -47,24 +47,26 @@ it('creates a FedaPay transaction in FCFA and returns its payment page', functio
             'firstname' => 'Ama',
             'lastname' => 'Koffi Mensah',
             'email' => 'ama@example.com',
-            'phone_number' => ['number' => '+22890123456', 'country' => 'tg'],
         ]);
 })->with([
     'flat answer' => [['id' => 987, 'reference' => 'trx_1', 'status' => 'pending']],
     'wrapped answer' => [['v1/transaction' => ['id' => 987, 'reference' => 'trx_1', 'status' => 'pending']]],
 ]);
 
-it('leaves out a phone number whose country is not certain', function () {
+it('never sends the phone number, so the payment page offers every method', function (string $phone) {
     Http::fake([
         '*/transactions' => Http::response(['id' => 5], 201),
         '*/transactions/5/token' => Http::response(['url' => 'https://process.fedapay.com/x']),
     ]);
 
-    fedaPay()->checkoutUrl(fedaPayOrder(['phone' => '+33 6 12 34 56 78']), 'https://shop.test/return');
+    fedaPay()->checkoutUrl(fedaPayOrder(['phone' => $phone]), 'https://shop.test/return');
 
     Http::assertSent(fn (Request $request) => str_ends_with($request->url(), '/transactions')
         && ! array_key_exists('phone_number', $request['customer']));
-});
+})->with([
+    'Togolese number' => '+228 90 12 34 56',
+    'French number' => '+33 6 12 34 56 78',
+]);
 
 it('reads the payment result from the transaction API', function (string $fedaPayStatus, PaymentStatus $expected) {
     Http::fake(['sandbox-api.fedapay.com/v1/transactions/987' => Http::response(['v1/transaction' => [
