@@ -21,7 +21,7 @@ it('builds public watermarked copies when a photo is saved', function () {
     expect([$width, $height])->toBe([400, 400]);
 });
 
-it('adds the GG-TECH watermark to uploaded photos by default', function () {
+it('adds the GG-TECH watermark in the middle of uploaded photos by default', function () {
     Storage::fake('local');
     Storage::fake('public');
 
@@ -34,16 +34,14 @@ it('adds the GG-TECH watermark to uploaded photos by default', function () {
     $image = ProductImage::factory()->create(['original_path' => 'products/originals/1/white.png']);
 
     $copy = imagecreatefromstring(Storage::disk('public')->get($image->pathFor(1200)));
-    $markedPixels = 0;
-
-    for ($x = 900; $x < 1150; $x += 5) {
-        for ($y = 1050; $y < 1150; $y += 5) {
-            $markedPixels += (imagecolorat($copy, $x, $y) & 0xFFFFFF) !== 0xFFFFFF ? 1 : 0;
-        }
-    }
+    $markedPixels = fn (int $fromX, int $toX, int $fromY, int $toY): int => collect(range($fromX, $toX, 5))
+        ->crossJoin(range($fromY, $toY, 5))
+        ->filter(fn (array $point) => (imagecolorat($copy, $point[0], $point[1]) & 0xFFFFFF) !== 0xFFFFFF)
+        ->count();
 
     expect(config('store.watermark.enabled'))->toBeTrue()
-        ->and($markedPixels)->toBeGreaterThan(0);
+        ->and($markedPixels(450, 750, 550, 650))->toBeGreaterThan(0)
+        ->and($markedPixels(950, 1195, 1050, 1195))->toBe(0);
 });
 
 it('stores photos on the disks chosen for production', function () {

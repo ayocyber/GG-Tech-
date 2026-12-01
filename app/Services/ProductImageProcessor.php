@@ -68,10 +68,9 @@ class ProductImageProcessor
 
         $widthPercent = (float) Setting::value('watermark.width_percent');
         $opacity = (int) Setting::value('watermark.opacity');
-        $margin = (int) round($image->width() * config('store.watermark.margin_percent') / 100);
 
         $logo = $this->images->read($path)->scale(width: (int) round($image->width() * $widthPercent / 100));
 
-        $image->place($logo, 'bottom-right', $margin, $margin, $opacity);
+        $image->place($logo, 'center', 0, 0, $opacity);
     }
 }

@@ -72,7 +72,6 @@ return [
         'path' => resource_path('images/watermark.png'),
         'width_percent' => 18,
         'opacity' => 16,
-        'margin_percent' => 4,
     ],
 
     'image_sizes' => [400, 800, 1200],
