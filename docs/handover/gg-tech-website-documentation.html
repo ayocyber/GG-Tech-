@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GG-TECH Website Documentation</title>
+<style>
+    @page {
+        size: A4;
+        margin: 16mm 15mm 18mm 15mm;
+    }
+
+    :root {
+        --navy: #141b4d;
+        --navy-2: #222c6e;
+        --red: #d7262e;
+        --red-soft: #fdecec;
+        --ink: #161a2e;
+        --text: #353a50;
+        --muted: #6b7088;
+        --line: #e6e8f0;
+        --paper: #ffffff;
+        --tint: #f6f7fb;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: #eceef4; }
+    body {
+        margin: 0 auto;
+        max-width: 210mm;
+        background: var(--paper);
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-size: 10pt;
+        line-height: 1.55;
+        color: var(--text);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    @media screen {
+        body { padding: 28px 34px 60px; box-shadow: 0 0 0 1px var(--line), 0 10px 40px rgba(20,27,77,.08); }
+    }
+    @media screen and (max-width: 640px) {
+        body { padding: 16px; }
+        .cover-meta, .grid-2, .tiles { grid-template-columns: 1fr !important; }
+        .cover-title { font-size: 26pt !important; }
+    }
+    @media print { html { background: #fff; } body { max-width: none; } }
+
+    .page-break { break-after: page; page-break-after: always; }
+    .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+
+    h1, h2, h3, h4 { color: var(--ink); line-height: 1.25; margin-top: 0; break-after: avoid; page-break-after: avoid; }
+    h2 {
+        font-size: 17pt; font-weight: 800; margin: 0 0 4pt;
+        display: flex; align-items: baseline; gap: 10pt;
+    }
+    h2 .num {
+        font-size: 9pt; font-weight: 800; letter-spacing: 1.2pt; color: #fff;
+        background: var(--navy); border-radius: 4pt; padding: 3pt 7pt; position: relative; top: -2pt;
+    }
+    .section-lead { color: var(--muted); font-size: 10.5pt; margin: 0 0 12pt; padding-bottom: 10pt; border-bottom: 2pt solid var(--line); }
+    h3 { font-size: 12pt; font-weight: 700; color: var(--navy); margin: 16pt 0 6pt; }
+    h3::before { content: ""; display: inline-block; width: 4pt; height: 11pt; background: var(--red); border-radius: 2pt; margin-right: 7pt; position: relative; top: 1pt; }
+    h4 { font-size: 10.5pt; margin: 10pt 0 4pt; }
+    p { margin: 0 0 8pt; }
+    ul, ol { margin: 0 0 8pt; padding-left: 17pt; }
+    li { margin-bottom: 3pt; }
+    strong { color: var(--ink); }
+    code, .kbd {
+        font-family: Consolas, 'Cascadia Mono', Menlo, monospace; font-size: 8.8pt;
+        background: var(--tint); border: 1px solid var(--line); border-radius: 3pt; padding: 0 4pt; color: var(--navy);
+        overflow-wrap: anywhere;
+    }
+    .ui { font-weight: 700; color: var(--navy); }
+
+    /* Cover */
+    .cover {
+        min-height: 255mm; display: flex; flex-direction: column; justify-content: space-between;
+        border-radius: 8pt; overflow: hidden; border: 1px solid var(--line);
+    }
+    .cover-top {
+        background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 70%, #3a1838 100%);
+        color: #fff; padding: 34pt 30pt 28pt; position: relative;
+    }
+    .cover-top::after {
+        content: ""; position: absolute; right: -60pt; top: -60pt; width: 240pt; height: 240pt; border-radius: 50%;
+        border: 14pt solid rgba(215,38,46,.35);
+    }
+    .badge {
+        display: inline-block; font-size: 8pt; font-weight: 800; letter-spacing: 1.6pt; text-transform: uppercase;
+        border: 1px solid rgba(255,255,255,.35); border-radius: 20pt; padding: 4pt 11pt; margin-bottom: 18pt;
+    }
+    .badge::before { content: "\25CF"; color: var(--red); margin-right: 6pt; }
+    .cover-title { font-size: 34pt; font-weight: 900; line-height: 1.08; margin: 0 0 10pt; color: #fff; letter-spacing: -.5pt; }
+    .cover-sub { font-size: 12pt; color: #cfd3ea; max-width: 420pt; margin: 0; }
+    .cover-shot { padding: 18pt 30pt 0; background: var(--tint); }
+    .cover-shot img { width: 100%; border-radius: 6pt 6pt 0 0; display: block; box-shadow: 0 -2px 18px rgba(20,27,77,.18); }
+    .cover-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12pt; padding: 18pt 30pt; border-top: 1px solid var(--line); }
+    .meta-label { font-size: 7.5pt; letter-spacing: 1pt; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+    .meta-value { font-size: 10pt; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+    .cover-foot { padding: 10pt 30pt 16pt; font-size: 8.5pt; color: var(--muted); display: flex; justify-content: space-between; gap: 10pt; flex-wrap: wrap; }
+
+    /* TOC */
+    .toc { list-style: none; padding: 0; margin: 10pt 0 0; counter-reset: toc; }
+    .toc li { display: flex; align-items: baseline; gap: 8pt; padding: 7pt 0; border-bottom: 1px dashed var(--line); margin: 0; }
+    .toc .n { font-weight: 800; color: var(--red); width: 22pt; flex: none; }
+    .toc a { color: var(--ink); font-weight: 600; text-decoration: none; }
+    .toc .d { color: var(--muted); font-size: 9pt; margin-left: auto; text-align: right; }
+
+    /* Callouts */
+    .callout { border-radius: 6pt; padding: 9pt 12pt; margin: 10pt 0; font-size: 9.5pt; border: 1px solid; }
+    .callout strong { display: block; margin-bottom: 2pt; }
+    .info { background: #eef3ff; border-color: #cfdcff; color: #1d3a8a; }
+    .info strong { color: #1d3a8a; }
+    .ok { background: #ecf8f1; border-color: #c2e9d3; color: #15603a; }
+    .ok strong { color: #15603a; }
+    .warn { background: #fff7e8; border-color: #ffe0a6; color: #7c5200; }
+    .warn strong { color: #7c5200; }
+    .danger { background: var(--red-soft); border-color: #f7c6c8; color: #9b1a20; }
+    .danger strong { color: #9b1a20; }
+
+    /* Figures */
+    figure { margin: 10pt 0 14pt; break-inside: avoid; page-break-inside: avoid; }
+    figure img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 6pt; box-shadow: 0 3px 14px rgba(20,27,77,.08); }
+    figure.tall img { max-height: 205mm; object-fit: contain; object-position: top; background: var(--tint); }
+    figcaption { font-size: 8.5pt; color: var(--muted); margin-top: 5pt; }
+    figcaption b { color: var(--navy); }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; margin: 8pt 0 12pt; font-size: 9pt; break-inside: avoid; }
+    th { text-align: left; background: var(--navy); color: #fff; font-size: 8pt; letter-spacing: .6pt; text-transform: uppercase; padding: 6pt 8pt; }
+    th:first-child { border-radius: 5pt 0 0 0; } th:last-child { border-radius: 0 5pt 0 0; }
+    td { padding: 6pt 8pt; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tr:nth-child(even) td { background: #fafbfd; }
+
+    .pill { display: inline-block; font-size: 8pt; font-weight: 700; border-radius: 4pt; padding: 1pt 6pt; border: 1px solid; white-space: nowrap; }
+    .p-blue { color: #1d4ed8; background: #eff4ff; border-color: #c8d7fb; }
+    .p-indigo { color: #4338ca; background: #eef0ff; border-color: #d0d3fb; }
+    .p-amber { color: #b45309; background: #fff7e6; border-color: #fbd9a0; }
+    .p-green { color: #15803d; background: #ecfaf1; border-color: #bfe8cf; }
+    .p-gray { color: #4b5563; background: #f4f5f7; border-color: #dcdfe5; }
+    .p-red { color: #b91c1c; background: #fdeeee; border-color: #f6c7c7; }
+
+    /* Steps */
+    .steps { counter-reset: step; margin: 8pt 0 12pt; }
+    .step { display: flex; gap: 10pt; padding: 8pt 10pt; border: 1px solid var(--line); border-radius: 6pt; margin-bottom: 6pt; background: #fff; break-inside: avoid; }
+    .step::before {
+        counter-increment: step; content: counter(step);
+        flex: none; width: 20pt; height: 20pt; border-radius: 50%; background: var(--red); color: #fff;
+        font-weight: 800; font-size: 9pt; display: flex; align-items: center; justify-content: center;
+    }
+    .step div { flex: 1; }
+    .step b { color: var(--ink); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+    .card { border: 1px solid var(--line); border-radius: 6pt; padding: 10pt 12pt; background: #fff; break-inside: avoid; }
+    .card h4 { margin-top: 0; color: var(--navy); }
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin: 8pt 0 12pt; }
+    .tile { background: var(--tint); border-radius: 6pt; padding: 9pt 10pt; border-left: 3pt solid var(--red); break-inside: avoid; }
+    .tile b { display: block; color: var(--ink); font-size: 9.5pt; }
+    .tile span { font-size: 8.8pt; color: var(--muted); }
+
+    .check { list-style: none; padding-left: 0; }
+    .check li { padding-left: 20pt; position: relative; }
+    .check li::before { content: ""; position: absolute; left: 0; top: 2pt; width: 10pt; height: 10pt; border: 1.5px solid var(--navy); border-radius: 2pt; }
+
+    .faq dt { font-weight: 700; color: var(--ink); margin-top: 9pt; }
+    .faq dd { margin: 2pt 0 0; }
+</style>
+<style>
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; margin: 10pt 0 14pt; }
+    .stat { background: var(--tint); border-radius: 6pt; padding: 10pt; text-align: center; break-inside: avoid; }
+    .stat b { display: block; font-size: 18pt; color: var(--navy); line-height: 1.1; }
+    .stat span { font-size: 8.5pt; color: var(--muted); }
+    .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; max-width: 120mm; margin: 0 auto; }
+    .tick { list-style: none; padding-left: 0; }
+    .tick li { padding-left: 18pt; position: relative; }
+    .tick li::before { content: "\2713"; position: absolute; left: 0; color: #15803d; font-weight: 800; }
+    @media screen and (max-width: 640px) { .stats { grid-template-columns: 1fr 1fr !important; } }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="cover page-break">
+    <div class="cover-top">
+        <div class="badge">Handover · Project delivery</div>
+        <h1 class="cover-title">GG-TECH Store<br>Website Documentation</h1>
+        <p class="cover-sub">What has been built and delivered: the online store, ordering and payments, the admin panel, search engine optimisation, hosting and what comes next.</p>
+    </div>
+    <div class="cover-shot"><img src="img/f01-home.jpg" alt="The GG-TECH home page"></div>
+    <div class="cover-meta">
+        <div><div class="meta-label">Client</div><div class="meta-value">Great God Technology, Lomé</div></div>
+        <div><div class="meta-label">Website</div><div class="meta-value">ggtechstore.com</div></div>
+        <div><div class="meta-label">Status</div><div class="meta-value">Live and taking orders</div></div>
+        <div><div class="meta-label">Version</div><div class="meta-value">1.0 · 1 December 2026</div></div>
+    </div>
+    <div class="cover-foot">
+        <span>Prepared by ImpactDev for GG-TECH</span>
+        <span>Companion document: GG-TECH Admin Manual</span>
+    </div>
+</section>
+
+<!-- ============ CONTENTS ============ -->
+<section class="page-break">
+    <h2>Contents</h2>
+    <p class="section-lead">This document describes everything delivered for the GG-TECH online store. Day-to-day instructions for staff are in the separate <b>GG-TECH Admin Manual</b>.</p>
+    <ol class="toc">
+        <li><span class="n">01</span><a href="#s1">Project summary</a><span class="d">Scope, numbers, addresses</span></li>
+        <li><span class="n">02</span><a href="#s2">The online store</a><span class="d">Home, catalogue, products, cart</span></li>
+        <li><span class="n">03</span><a href="#s3">Ordering and delivery</a><span class="d">Pickup, Togo, international</span></li>
+        <li><span class="n">04</span><a href="#s4">Payments</a><span class="d">FedaPay, pay on delivery</span></li>
+        <li><span class="n">05</span><a href="#s5">Business quotes and WhatsApp</a><span class="d">Companies, resellers, chat</span></li>
+        <li><span class="n">06</span><a href="#s6">Languages and currencies</a><span class="d">French, English, 4 currencies</span></li>
+        <li><span class="n">07</span><a href="#s7">Emails and notifications</a><span class="d">What is sent and when</span></li>
+        <li><span class="n">08</span><a href="#s8">The admin panel</a><span class="d">What staff can manage</span></li>
+        <li><span class="n">09</span><a href="#s9">Search engine optimisation</a><span class="d">Google, sharing, sitemap</span></li>
+        <li><span class="n">10</span><a href="#s10">Mobile experience</a><span class="d">Phones and tablets</span></li>
+        <li><span class="n">11</span><a href="#s11">Hosting, security and reliability</a><span class="d">Server, HTTPS, updates</span></li>
+        <li><span class="n">12</span><a href="#s12">Delivery timeline</a><span class="d">What was built when</span></li>
+        <li><span class="n">13</span><a href="#s13">Next steps for GG-TECH</a><span class="d">Content and settings to complete</span></li>
+    </ol>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+    <h2><span class="num">01</span>Project summary</h2>
+    <p class="section-lead">A bilingual online store for GG-TECH, where customers in Togo and abroad can browse the catalogue, order, and pay online or on delivery.</p>
+
+    <div class="stats">
+        <div class="stat"><b>224</b><span>products in the catalogue</span></div>
+        <div class="stat"><b>8</b><span>shop categories</span></div>
+        <div class="stat"><b>2</b><span>languages (FR, EN)</span></div>
+        <div class="stat"><b>4</b><span>display currencies</span></div>
+    </div>
+
+    <h3>1.1 What was delivered</h3>
+    <ul class="tick">
+        <li>A complete online store at <b>ggtechstore.com</b>, in French and English, on computers and phones.</li>
+        <li>A catalogue of 224 products in 8 categories and 31 brands, with original and premium compatible toners.</li>
+        <li>Cart and checkout with in-store pickup, delivery in Togo by zone, and international delivery to chosen countries.</li>
+        <li>Online payment by mobile money and card through <b>FedaPay</b>, plus pay at pickup or on delivery.</li>
+        <li>Business quote requests for companies and resellers, and WhatsApp ordering and support throughout.</li>
+        <li>Prices shown in FCFA, euros, US dollars or naira, always charged in FCFA.</li>
+        <li>An admin panel to manage orders, quotes, products, photos, delivery, exchange rates, payments and store details.</li>
+        <li>Automatic emails for orders and payments, sent from <b>orders@ggtechstore.com</b>.</li>
+        <li>Search engine optimisation for Google and link previews on WhatsApp and social media.</li>
+        <li>Secure hosting with HTTPS, automatic certificate renewal and a safe update procedure.</li>
+    </ul>
+
+    <h3>1.2 Addresses</h3>
+    <table>
+        <tr><th style="width:30%">Purpose</th><th>Address</th></tr>
+        <tr><td>Online store</td><td><code>https://ggtechstore.com</code> (French <code>/fr</code>, English <code>/en</code>)</td></tr>
+        <tr><td>Admin panel</td><td><code>https://ggtechstore.com/admin</code></td></tr>
+        <tr><td>Sitemap for Google</td><td><code>https://ggtechstore.com/sitemap.xml</code></td></tr>
+        <tr><td>Order emails sent from</td><td><code>orders@ggtechstore.com</code></td></tr>
+        <tr><td>Order alerts received at</td><td>The email set in Store settings (currently <code>greatgodtech@gmail.com</code>)</td></tr>
+    </table>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2" style="break-before:page">
+    <h2><span class="num">02</span>The online store</h2>
+    <p class="section-lead">Designed around how GG-TECH customers buy: find the right toner or device quickly, see the price, and order or ask on WhatsApp.</p>
+
+    <h3>2.1 Home page</h3>
+    <p>A clear headline, quick links to the catalogue and business quotes, featured products ("premium selection"), shop categories, delivery and pickup information, and the WhatsApp button on every page.</p>
+
+    <h3>2.2 Catalogue and search</h3>
+    <figure>
+        <img src="img/f03-shop.jpg" alt="Shop category page">
+        <figcaption><b>Figure 1.</b> A category page with category shortcuts, search, brand filters, "in stock only" and sorting.</figcaption>
+    </figure>
+    <ul>
+        <li><b>8 categories</b>: Original toners, Premium compatible toners, Inks, ribbons &amp; supplies, Printing &amp; office, Networking &amp; Wi-Fi, Computers &amp; displays, Power &amp; protection, Accessories &amp; storage.</li>
+        <li><b>Search</b> by product name, model or reference (for example "HP 26A"), from any page.</li>
+        <li><b>Filters</b> by brand and stock, and sorting by price or name.</li>
+        <li><b>Quick add to cart</b> straight from the product cards.</li>
+    </ul>
+
+    <h3>2.3 Product pages</h3>
+    <figure>
+        <img src="img/f04-product.jpg" alt="Product page">
+        <figcaption><b>Figure 2.</b> A product page: watermarked photo gallery, price and stock, add to cart or quote, WhatsApp question, pickup and delivery details.</figcaption>
+    </figure>
+    <ul>
+        <li>Photo gallery with the GG-TECH watermark added automatically to every photo.</li>
+        <li>Price, stock status, and product options with their own prices (for example cabinet sizes).</li>
+        <li>For toners: original or premium compatible badge, compatible printers, and a link to the other version.</li>
+        <li>"Price on request" products send the customer to WhatsApp instead of showing a price.</li>
+        <li>Pickup shop, estimated delivery time and whether the product can ship abroad.</li>
+        <li>Related products from the same category.</li>
+    </ul>
+
+    <h3>2.4 Cart</h3>
+    <figure>
+        <img src="img/f05-cart-sidebar.jpg" alt="Product added to cart">
+        <figcaption><b>Figure 3.</b> Adding to cart confirms on the page; the cart also opens as a side panel from the bag icon.</figcaption>
+    </figure>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3" style="break-before:page">
+    <h2><span class="num">03</span>Ordering and delivery</h2>
+    <p class="section-lead">A three-step checkout: contact details, delivery, payment. Every order is saved in the admin panel and confirmed by email.</p>
+    <figure class="tall">
+        <img src="img/f06-checkout.jpg" alt="Checkout page">
+        <figcaption><b>Figure 4.</b> The checkout: first and last name, email, phone with country code, delivery choice and payment.</figcaption>
+    </figure>
+
+    <h3>3.1 Contact details</h3>
+    <ul>
+        <li>First name, last name and email.</li>
+        <li>Phone (WhatsApp) with a <b>country code list for every country</b> (Togo +228 by default). The code switches automatically to the delivery country for orders abroad, and pasted international numbers are recognised.</li>
+    </ul>
+
+    <h3>3.2 Delivery options</h3>
+    <table>
+        <tr><th style="width:24%">Option</th><th>How it works</th></tr>
+        <tr><td><b>In-store pickup</b></td><td>Free. The customer chooses the shop (head office, and the second shop once its details are added). Opening hours and directions are shown.</td></tr>
+        <tr><td><b>Delivery in Togo</b></td><td>The customer picks a delivery zone with its fee and delivery time. Zones without a fixed fee, and heavy items, show "fee confirmed by our team".</td></tr>
+        <tr><td><b>International delivery</b></td><td>Only to the countries GG-TECH enables, at a fixed fee per country, and only for products marked "International". Street address, city and region / state are required. Nigeria is enabled today.</td></tr>
+    </table>
+    <div class="callout info avoid-break">
+        <strong>Checked on the live website</strong>
+        Test orders were placed on ggtechstore.com on 1 December 2026 for in-store pickup with payment at pickup, and with online payment up to the FedaPay payment page. Orders, confirmation emails and shop alerts all worked. The test orders were then cancelled.
+    </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4" style="break-before:page">
+    <h2><span class="num">04</span>Payments</h2>
+    <p class="section-lead">Customers can pay online straight away, or pay at pickup or on delivery. All payments are in FCFA.</p>
+
+    <h3>4.1 Online payment with FedaPay</h3>
+    <ul>
+        <li>"Pay now by mobile money or card" is offered first at checkout. The customer pays on FedaPay's secure payment page.</li>
+        <li><b>Mobile money</b> (Moov, Mixx by Yas and others) and <b>Visa / Mastercard</b> cards, as enabled on the GG-TECH FedaPay account.</li>
+        <li>The order is marked <b>Paid online</b> automatically when FedaPay confirms the payment, and the customer and GG-TECH are emailed.</li>
+        <li>The FedaPay webhook <code>https://ggtechstore.com/fedapay/webhook</code> confirms payments even if the customer closes the page early.</li>
+        <li>Payment keys are stored encrypted, and are entered in the admin under Settings &gt; Payments.</li>
+    </ul>
+    <div class="callout warn avoid-break">
+        <strong>International payments</strong>
+        International card payments depend on FedaPay activating them on the GG-TECH account. Once FedaPay activates them, they appear on the website automatically, with no change needed to the website.
+    </div>
+
+    <h3>4.2 Pay later</h3>
+    <ul>
+        <li><b>Pay at pickup</b> or <b>pay on delivery</b> in Togo, in cash or mobile money.</li>
+        <li>For orders abroad, <b>pay after confirmation</b>: the team confirms on WhatsApp and sends payment details before shipping.</li>
+        <li>If a delivery fee still has to be confirmed by the team, the customer pays later, so nobody is charged before the final total is known.</li>
+    </ul>
+
+    <h3>4.3 Backup gateway</h3>
+    <p><b>PayGate Global</b> (Flooz and T-Money) is built in as a backup gateway. Staff can switch the active gateway in Settings &gt; Payments once a PayGate API key is entered.</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5" style="break-before:page">
+    <h2><span class="num">05</span>Business quotes and WhatsApp</h2>
+    <p class="section-lead">Many GG-TECH customers are companies and resellers buying in volume, and many prefer WhatsApp.</p>
+    <div class="grid-2">
+        <figure><img src="img/f07-quote.jpg" alt="Business quote page"><figcaption><b>Figure 5.</b> Business quote request.</figcaption></figure>
+        <figure><img src="img/f08-store.jpg" alt="Our shop page"><figcaption><b>Figure 6.</b> "Our shop" page with address, hours and directions.</figcaption></figure>
+    </div>
+    <h3>5.1 Business quotes</h3>
+    <ul>
+        <li>Companies add products to a quote list from any product page ("Add to quote"), or describe what they need.</li>
+        <li>They give the company name, contact, quantities and the date they need it by.</li>
+        <li>Each request is saved in the admin under Quote Requests and emailed to GG-TECH.</li>
+    </ul>
+    <h3>5.2 WhatsApp</h3>
+    <ul>
+        <li>A WhatsApp button on every page, and "Ask on WhatsApp" on every product.</li>
+        <li>After ordering, the customer can confirm the order on WhatsApp with the details already written.</li>
+        <li>In the admin, one click opens WhatsApp with the customer and a message about their order.</li>
+    </ul>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6" style="break-before:page">
+    <h2><span class="num">06</span>Languages and currencies</h2>
+    <p class="section-lead">The store speaks French and English, and shows prices in the visitor's currency.</p>
+    <h3>6.1 French and English</h3>
+    <ul>
+        <li>French by default, with an <b>FR / EN</b> switch at the top of every page. Every page, email and message exists in both languages.</li>
+        <li>Product names and descriptions are entered in both languages in the admin. If the English text is empty, the French text is used.</li>
+        <li>The admin panel can also be used in French or English.</li>
+    </ul>
+    <h3>6.2 Currencies</h3>
+    <table>
+        <tr><th style="width:24%">Currency</th><th>Rate</th></tr>
+        <tr><td><b>FCFA</b></td><td>The base currency. All prices are entered and charged in FCFA.</td></tr>
+        <tr><td><b>Euro</b></td><td>Fixed: 1 EUR = 655.957 FCFA.</td></tr>
+        <tr><td><b>US dollar</b></td><td>Updated automatically from the European Central Bank.</td></tr>
+        <tr><td><b>Nigerian naira</b></td><td>Set by staff (no automatic source exists). Started at the market rate on 1 December 2026.</td></tr>
+    </table>
+    <p>Visitors from abroad are offered their own currency once, and the checkout always shows the exact amount charged in FCFA. Staff can add more currencies under Exchange rates.</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7" style="break-before:page">
+    <h2><span class="num">07</span>Emails and notifications</h2>
+    <p class="section-lead">Emails are sent through Resend from <b>orders@ggtechstore.com</b>, in the customer's language.</p>
+    <table>
+        <tr><th style="width:34%">When</th><th>Customer receives</th><th>GG-TECH receives</th></tr>
+        <tr><td>An order is placed (pay later)</td><td>Order confirmation with items and totals</td><td>New order alert</td></tr>
+        <tr><td>An online payment succeeds</td><td>Payment confirmation</td><td>Payment received alert</td></tr>
+        <tr><td>A quote is requested</td><td>Request received confirmation</td><td>New quote alert</td></tr>
+    </table>
+    <p>Emails are sent in the background by a dedicated process on the server, so customers never wait for them at checkout. Orders are always saved even if an email fails.</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+    <h2 style="margin-top:20pt"><span class="num">08</span>The admin panel</h2>
+    <p class="section-lead">A private area at ggtechstore.com/admin. Full instructions are in the <b>GG-TECH Admin Manual</b>.</p>
+    <div class="grid-2">
+        <div class="card"><h4>Sales</h4><ul>
+            <li>Dashboard with orders to process, sales this month, pending quotes</li>
+            <li>Orders: statuses, payment state, delivery fee, WhatsApp</li>
+            <li>Quote requests and their follow-up</li>
+        </ul></div>
+        <div class="card"><h4>Catalogue</h4><ul>
+            <li>Products in French and English, options and prices, stock</li>
+            <li>Photo upload with automatic square crop and watermark</li>
+            <li>Categories and brands</li>
+        </ul></div>
+        <div class="card"><h4>Delivery and money</h4><ul>
+            <li>Delivery zones in Togo and international countries</li>
+            <li>Exchange rates</li>
+            <li>Payments: gateway, keys, online payment on or off</li>
+        </ul></div>
+        <div class="card"><h4>Store details</h4><ul>
+            <li>WhatsApp, phone, email, Google Business link</li>
+            <li>Two shops: address, hours, map link</li>
+            <li>Photo watermark size and opacity</li>
+        </ul></div>
+    </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9" style="break-before:page">
+    <h2><span class="num">09</span>Search engine optimisation</h2>
+    <p class="section-lead">The store is built so Google can find, understand and show GG-TECH products, and so links look good when shared.</p>
+    <ul class="tick">
+        <li><b>Page titles and descriptions</b> for every page, product and category, in French and English.</li>
+        <li><b>Product rich results</b>: each product tells Google its name, brand, model, photos, price in FCFA and stock, so it can show prices and availability in search.</li>
+        <li><b>Local business details</b>: GG-TECH appears to Google as an electronics store in Lomé with its address, phone and Google Business profile.</li>
+        <li><b>Breadcrumbs</b> so Google shows "Home › Category › Product" in results.</li>
+        <li><b>Language versions</b>: Google knows each French page and its English equivalent, and shows the right one.</li>
+        <li><b>One address per page</b> (canonical links), so filters and shared links do not create duplicates.</li>
+        <li><b>Sitemap</b> at ggtechstore.com/sitemap.xml listing every page and product in both languages, updated automatically.</li>
+        <li><b>Private pages hidden</b>: cart, checkout and confirmations are kept out of search results.</li>
+        <li><b>Link previews</b> on WhatsApp, Facebook and others show the product photo, name and description.</li>
+        <li><b>Fast, mobile-friendly pages</b> with optimised WebP photos in three sizes.</li>
+    </ul>
+    <div class="callout info avoid-break">
+        <strong>Recommended next step</strong>
+        Add ggtechstore.com to <b>Google Search Console</b> and submit the sitemap, and link the website from the GG-TECH Google Business Profile. This speeds up how quickly Google lists the products.
+    </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10" style="break-before:page">
+    <h2><span class="num">10</span>Mobile experience</h2>
+    <p class="section-lead">Most customers shop from their phone. Every page adapts to small screens.</p>
+    <div class="phones">
+        <figure><img src="img/f09-mobile-home.jpg" alt="Home page on a phone"><figcaption><b>Figure 7.</b> Home page on a phone.</figcaption></figure>
+        <figure><img src="img/f10-mobile-product.jpg" alt="Product page on a phone"><figcaption><b>Figure 8.</b> Product page on a phone.</figcaption></figure>
+    </div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11" style="break-before:page">
+    <h2><span class="num">11</span>Hosting, security and reliability</h2>
+    <p class="section-lead">How the website runs, and what protects it.</p>
+    <table>
+        <tr><th style="width:30%">Area</th><th>What is in place</th></tr>
+        <tr><td>Hosting</td><td>Ubuntu 24.04 server with Nginx, PHP 8.4 and MySQL. This server is temporary; GG-TECH will move to a dedicated server.</td></tr>
+        <tr><td>HTTPS</td><td>Let's Encrypt certificate for ggtechstore.com and www, renewed automatically. All visits are redirected to https://ggtechstore.com.</td></tr>
+        <tr><td>Admin access</td><td>Password-protected admin panel. Payment keys are encrypted in the database.</td></tr>
+        <tr><td>Payments</td><td>Card and mobile money details are entered only on FedaPay's secure page, never on the GG-TECH website. Each payment is checked with FedaPay before an order is marked paid.</td></tr>
+        <tr><td>Emails</td><td>Resend, from a verified ggtechstore.com address, sent by a background process that restarts automatically.</td></tr>
+        <tr><td>Product photos</td><td>Stored outside the code, so they survive updates. The original of each photo is kept to rebuild the watermarked copies.</td></tr>
+        <tr><td>Updates</td><td>A deploy script installs new versions without downtime, keeps the previous versions for quick rollback, and runs database changes safely.</td></tr>
+        <tr><td>Quality</td><td>274 automated tests check checkout, payments, currencies, the admin panel, photos and SEO before each update.</td></tr>
+        <tr><td>Source code</td><td>Kept in a private GitHub repository.</td></tr>
+    </table>
+    <div class="callout warn avoid-break">
+        <strong>Recommended when moving to the dedicated server</strong>
+        Set up automatic daily database backups stored off the server, and move product photos to Cloudflare R2 storage.
+    </div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12" style="break-before:page">
+    <h2><span class="num">12</span>Delivery timeline</h2>
+    <p class="section-lead">Main stages of the project.</p>
+    <table>
+        <tr><th style="width:20%">Date</th><th>Delivered</th></tr>
+        <tr><td>21 Oct 2026</td><td>Bilingual store: catalogue, cart, checkout, WhatsApp ordering, admin panel.</td></tr>
+        <tr><td>29 Oct 2026</td><td>Client feedback: original and compatible toners, two shops, white product photos, photo gallery.</td></tr>
+        <tr><td>2 Nov 2026</td><td>Quick add to cart, cart side panel, category row on shop pages.</td></tr>
+        <tr><td>5 Nov 2026</td><td>PayGate Global payments (Flooz, T-Money) with a test mode.</td></tr>
+        <tr><td>12 Nov 2026</td><td>November catalogue: 224 products in total.</td></tr>
+        <tr><td>20 Nov 2026</td><td>Products marked "Togo only" or "International".</td></tr>
+        <tr><td>25 Nov 2026</td><td>International delivery to enabled countries.</td></tr>
+        <tr><td>26 Nov 2026</td><td>Prices in FCFA, EUR and USD; FedaPay online payments (mobile money and cards) as the default gateway.</td></tr>
+        <tr><td>30 Nov 2026</td><td>Live on ggtechstore.com with HTTPS; admin manual delivered.</td></tr>
+        <tr><td>1 Dec 2026</td><td>Product photos restored and watermarked, Resend emails, checkout with first and last name and international phone codes, naira, online payment switched on, SEO.</td></tr>
+    </table>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13">
+    <h2 style="margin-top:20pt"><span class="num">13</span>Next steps for GG-TECH</h2>
+    <p class="section-lead">The website is complete. These items are content and settings that only GG-TECH can provide.</p>
+    <div class="grid-2">
+        <div class="card">
+            <h4>Settings in the admin</h4>
+            <ul class="check">
+                <li>Change the admin password</li>
+                <li>Replace the placeholder delivery zone fees</li>
+                <li>Fill in the second shop's details</li>
+                <li>Add more international countries if needed</li>
+                <li>Mark products that ship abroad as "International"</li>
+                <li>Keep the naira rate up to date</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h4>Content</h4>
+            <ul class="check">
+                <li>Photos for the 116 products without one (mostly toners)</li>
+                <li>Reshoots for products 71, 91, 103, 142, 150 and 167</li>
+                <li>Prices for the BOOST USB flash drives</li>
+                <li>Replace supplier photos that carry another company's mark</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h4>With FedaPay</h4>
+            <ul class="check">
+                <li>Activate international payments on the account</li>
+                <li>Make a first small real payment and check it shows as Paid online</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h4>With Google</h4>
+            <ul class="check">
+                <li>Add the site to Google Search Console and submit the sitemap</li>
+                <li>Link the website from the Google Business Profile</li>
+            </ul>
+        </div>
+    </div>
+    <div class="callout ok" style="margin-top:18pt">
+        <strong>Thank you</strong>
+        It has been a pleasure building the GG-TECH online store. For support, changes or new features, contact ImpactDev.
+    </div>
+</section>
+
+</body>
+</html>
