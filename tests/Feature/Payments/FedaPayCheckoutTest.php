@@ -6,6 +6,7 @@ use App\Http\Controllers\FedaPayWebhookController;
 use App\Livewire\CheckoutForm;
 use App\Mail\PaymentConfirmed;
 use App\Mail\PaymentReceivedAlert;
+use App\Models\DeliveryCountry;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
@@ -183,4 +184,42 @@ it('starts a new attempt with the gateway that is active now', function () {
     expect($order->refresh())
         ->payment_gateway->toBe(PaymentProvider::FedaPay)
         ->payment_transaction_id->toBe('777');
+});
+
+it('does not offer FedaPay card payment from abroad above the card limit', function () {
+    config(['store.international_card_limit' => 50000]);
+    DeliveryCountry::factory()->create(['country_code' => 'NG', 'fee' => 10000]);
+    app(Cart::class)->add(Product::factory()->international()->priced(45000)->create()->variants->first());
+
+    Livewire::test(CheckoutForm::class)
+        ->set('fulfilment', 'international')
+        ->set('delivery_country', 'NG')
+        ->assertSet('payment_option', CheckoutForm::PayLater)
+        ->assertSee('limités à 50')
+        ->assertSee('Comment payer une commande de plus de 50')
+        ->set('payment_option', CheckoutForm::PayOnline)
+        ->assertSet('payment_option', CheckoutForm::PayLater);
+});
+
+it('still offers FedaPay card payment from abroad within the card limit', function () {
+    config(['store.international_card_limit' => 50000]);
+    DeliveryCountry::factory()->create(['country_code' => 'NG', 'fee' => 5000]);
+    app(Cart::class)->add(Product::factory()->international()->priced(40000)->create()->variants->first());
+
+    Livewire::test(CheckoutForm::class)
+        ->set('fulfilment', 'international')
+        ->set('delivery_country', 'NG')
+        ->set('payment_option', CheckoutForm::PayOnline)
+        ->assertSet('payment_option', CheckoutForm::PayOnline)
+        ->assertDontSee('Comment payer une commande de plus de');
+});
+
+it('does not limit card payments for orders in Togo', function () {
+    config(['store.international_card_limit' => 50000]);
+    app(Cart::class)->add(Product::factory()->priced(380000)->create()->variants->first());
+
+    Livewire::test(CheckoutForm::class)
+        ->assertSet('fulfilment', 'pickup')
+        ->assertSet('payment_option', CheckoutForm::PayOnline)
+        ->assertDontSee('Comment payer une commande de plus de');
 });

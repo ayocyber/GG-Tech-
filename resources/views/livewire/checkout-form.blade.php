@@ -253,9 +253,12 @@
                         <span class="text-sm">
                             <span class="block font-semibold text-navy">{{ $this->paymentProvider->checkoutTitle() }}</span>
                             <span class="mt-1 block text-muted">
-                                {{ $canPayOnline
-                                    ? $this->paymentProvider->checkoutDescription()
-                                    : ($isInternational ? __('Available once you choose a delivery country.') : __('Available once the delivery fee is known: choose a zone with a fixed fee, or pick up in store.')) }}
+                                {{ match (true) {
+                                    $canPayOnline => $this->paymentProvider->checkoutDescription(),
+                                    $exceedsCardLimit => __('Not available for this order: card payments from abroad are limited to :limit per order.', ['limit' => $market->format($cardLimit)]),
+                                    $isInternational => __('Available once you choose a delivery country.'),
+                                    default => __('Available once the delivery fee is known: choose a zone with a fixed fee, or pick up in store.'),
+                                } }}
                             </span>
                         </span>
                     </label>
@@ -277,6 +280,17 @@
                         </label>
                     @endif
                 </fieldset>
+                @if ($exceedsCardLimit)
+                    <div class="mt-4 rounded-2xl border border-royal/20 bg-royal-50 p-4 text-sm" role="note">
+                        <p class="font-semibold text-navy">{{ __('How to pay for an order above :limit from abroad', ['limit' => $market->format($cardLimit)]) }}</p>
+                        <ol class="mt-2 list-decimal space-y-1 pl-5 text-muted">
+                            <li>{{ __('Place your order now with "Pay after confirmation".') }}</li>
+                            <li>{{ __('We confirm your order, the delivery fee and the delivery time on WhatsApp.') }}</li>
+                            <li>{{ __('We send you our bank transfer details, and you pay by direct transfer.') }}</li>
+                            <li>{{ __('We ship your order as soon as the payment is received.') }}</li>
+                        </ol>
+                    </div>
+                @endif
                 @error('payment_option') <p class="field-error">{{ $message }}</p> @enderror
             @else
                 <div class="mt-6 flex gap-4 rounded-2xl border border-royal/20 bg-royal-50 p-5">

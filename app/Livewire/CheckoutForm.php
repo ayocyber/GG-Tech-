@@ -112,7 +112,7 @@ class CheckoutForm extends Component
     {
         $cart = app(Cart::class);
 
-        if ($this->payment_option === self::PayOnline && $this->deliveryFeeIsPending($cart)) {
+        if ($this->payment_option === self::PayOnline && ($this->deliveryFeeIsPending($cart) || $this->exceedsInternationalCardLimit($cart))) {
             $this->payment_option = self::PayLater;
         }
 
@@ -296,6 +296,12 @@ class CheckoutForm extends Component
                         $fail(__('Online payment opens once our team has confirmed the delivery fee. Choose to pay after confirmation for now.'));
                     }
 
+                    if ($value === self::PayOnline && $this->exceedsInternationalCardLimit(app(Cart::class))) {
+                        $fail(__('Card payments from abroad are limited to :limit. Choose to pay after confirmation: we will send you our bank transfer details.', [
+                            'limit' => Market::current()->format((int) config('store.international_card_limit')),
+                        ]));
+                    }
+
                     if ($value === self::PayLater && ! $this->canPayLater(app(Cart::class))) {
                         $fail(__('Deliveries in Togo are paid online. Choose online payment, or pick up your order in store and pay there.'));
                     }
@@ -344,6 +350,41 @@ class CheckoutForm extends Component
         return $zone === null || $zone->isQuoted() || $cart->needsDeliveryQuote($cart->lines(Market::current()));
     }
 
+    /**
+     * The delivery fee for the current choice, or null while it still has to be chosen or confirmed.
+     */
+    protected function deliveryFee(Cart $cart): ?int
+    {
+        $lines = $cart->lines(Market::current());
+        $zone = $this->selectedZone;
+        $country = $this->selectedCountry;
+
+        return match (true) {
+            $this->fulfilment === FulfilmentMethod::Pickup->value => 0,
+            $this->isInternational() => $country === null ? null : app(InternationalDeliveryPricing::class)->feeFor($country, $lines),
+            $zone === null => null,
+            $zone->isQuoted(), $cart->needsDeliveryQuote($lines) => null,
+            default => $zone->fee,
+        };
+    }
+
+    /**
+     * FedaPay caps card payments from abroad (50,000 FCFA per payment), so larger orders
+     * from abroad are paid after confirmation, by direct transfer.
+     */
+    protected function exceedsInternationalCardLimit(Cart $cart): bool
+    {
+        $limit = config('store.international_card_limit');
+
+        if (! $this->isInternational() || $limit === null || $this->paymentProvider !== PaymentProvider::FedaPay) {
+            return false;
+        }
+
+        $total = $cart->subtotal($cart->lines(Market::current())) + ($this->deliveryFee($cart) ?? 0);
+
+        return $total > $limit;
+    }
+
     public function render(Cart $cart): View
     {
         $market = Market::current();
@@ -352,15 +393,7 @@ class CheckoutForm extends Component
         $isPickup = $this->fulfilment === FulfilmentMethod::Pickup->value;
         $isInternational = $this->isInternational();
         $zone = $this->selectedZone;
-        $country = $this->selectedCountry;
-
-        $deliveryFee = match (true) {
-            $isPickup => 0,
-            $isInternational => $country === null ? null : app(InternationalDeliveryPricing::class)->feeFor($country, $lines),
-            $zone === null => null,
-            $zone->isQuoted(), $cart->needsDeliveryQuote($lines) => null,
-            default => $zone->fee,
-        };
+        $deliveryFee = $this->deliveryFee($cart);
 
         return view('livewire.checkout-form', [
             'market' => $market,
@@ -374,7 +407,9 @@ class CheckoutForm extends Component
             'isInternational' => $isInternational,
             'restrictedLines' => $isInternational ? $cart->linesSoldInTogoOnly($lines) : collect(),
             'shopLocations' => ShopLocation::listed(),
-            'canPayOnline' => $this->onlinePaymentsEnabled && ! $this->deliveryFeeIsPending($cart),
+            'canPayOnline' => $this->onlinePaymentsEnabled && ! $this->deliveryFeeIsPending($cart) && ! $this->exceedsInternationalCardLimit($cart),
+            'exceedsCardLimit' => $this->exceedsInternationalCardLimit($cart),
+            'cardLimit' => config('store.international_card_limit'),
             'paysOnline' => $this->payment_option === self::PayOnline,
             'canPayLater' => $this->canPayLater($cart),
         ]);

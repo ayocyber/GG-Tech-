@@ -59,6 +59,12 @@ return [
 
     'payments_email' => env('STORE_PAYMENTS_EMAIL', 'greatgodtech@gmail.com'),
 
+    /*
+    | Highest amount (FCFA) FedaPay accepts for a card payment from abroad. Larger orders
+    | from abroad are paid after confirmation, by direct transfer. Empty means no limit.
+    */
+    'international_card_limit' => (int) env('STORE_INTERNATIONAL_CARD_LIMIT', 50000) ?: null,
+
     'bulk_quantity' => 10,
 
     /*

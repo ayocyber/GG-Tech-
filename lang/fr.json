@@ -573,5 +573,12 @@
     "When off, customers pay at pickup, or after our team confirms the order and sends the payment details.": "Désactivé, les clients paient au retrait, ou après confirmation de la commande et envoi des détails de paiement par notre équipe.",
     "At pickup / after confirmation": "Au retrait / après confirmation",
     "Online payment opens once our team has confirmed the delivery fee. Choose to pay after confirmation for now.": "Le paiement en ligne sera possible une fois les frais de livraison confirmés par notre équipe. Choisissez de payer après confirmation pour l’instant.",
-    "Deliveries in Togo are paid online. Choose online payment, or pick up your order in store and pay there.": "Les livraisons au Togo se paient en ligne. Choisissez le paiement en ligne, ou retirez votre commande en boutique et payez sur place."
+    "Deliveries in Togo are paid online. Choose online payment, or pick up your order in store and pay there.": "Les livraisons au Togo se paient en ligne. Choisissez le paiement en ligne, ou retirez votre commande en boutique et payez sur place.",
+    "Not available for this order: card payments from abroad are limited to :limit per order.": "Non disponible pour cette commande : les paiements par carte depuis l’étranger sont limités à :limit par commande.",
+    "How to pay for an order above :limit from abroad": "Comment payer une commande de plus de :limit depuis l’étranger",
+    "Place your order now with \"Pay after confirmation\".": "Validez votre commande avec « Payer après confirmation ».",
+    "We confirm your order, the delivery fee and the delivery time on WhatsApp.": "Nous confirmons votre commande, les frais et le délai de livraison sur WhatsApp.",
+    "We send you our bank transfer details, and you pay by direct transfer.": "Nous vous envoyons nos coordonnées bancaires et vous payez par virement direct.",
+    "We ship your order as soon as the payment is received.": "Nous expédions votre commande dès réception du paiement.",
+    "Card payments from abroad are limited to :limit. Choose to pay after confirmation: we will send you our bank transfer details.": "Les paiements par carte depuis l’étranger sont limités à :limit. Choisissez de payer après confirmation : nous vous enverrons nos coordonnées bancaires."
 }
