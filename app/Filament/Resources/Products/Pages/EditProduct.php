@@ -73,6 +73,12 @@ class EditProduct extends EditRecord
         if ($photos instanceof Repeater) {
             $photos->clearCachedExistingRecords();
             $photos->fillFromRelationship();
+
+            // Refilling sets each photo as a plain path; hydrating turns it back into the list the
+            // photo field expects, so previews load and the form can still be saved afterwards.
+            foreach ($photos->getChildSchemas() as $item) {
+                $item->callAfterStateHydrated();
+            }
         }
     }
 }

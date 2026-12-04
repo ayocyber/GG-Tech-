@@ -295,3 +295,41 @@ it('shows the number of products on the site next to Products in the menu', func
 
     expect(ProductResource::getNavigationBadge())->toBe('3');
 });
+
+it('saves a product that already has photos', function () {
+    Storage::fake('local');
+    Storage::fake('public');
+    $this->actingAs(User::factory()->create());
+    $product = Product::factory()->priced()->create();
+    Storage::disk('local')->put('products/originals/1/cover.webp', UploadedFile::fake()->image('cover.jpg', 600, 600)->getContent());
+    $product->images()->create(['original_path' => 'products/originals/1/cover.webp', 'position' => 1]);
+
+    $page = Livewire::test(EditProduct::class, ['record' => $product->getRouteKey()]);
+
+    $page->call('save')->assertHasNoFormErrors();
+
+    expect($product->images()->count())->toBe(1);
+});
+
+it('can still save the product after adding several photos at once', function () {
+    Storage::fake('local');
+    Storage::fake('public');
+    $this->actingAs(User::factory()->create());
+    $product = Product::factory()->priced()->create();
+
+    $page = Livewire::test(EditProduct::class, ['record' => $product->getRouteKey()])
+        ->callAction('uploadPhotos', data: [
+            'photos' => [
+                UploadedFile::fake()->image('front.jpg', 600, 600),
+                UploadedFile::fake()->image('side.jpg', 600, 600),
+                UploadedFile::fake()->image('back.jpg', 600, 600),
+            ],
+        ])
+        ->assertHasNoActionErrors();
+
+    collect($page->get('data.images'))->each(fn (array $item) => expect($item['original_path'])->toBeArray());
+
+    $page->call('save')->assertHasNoFormErrors();
+
+    expect($product->images()->count())->toBe(3);
+});
