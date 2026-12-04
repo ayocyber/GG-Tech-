@@ -17,6 +17,7 @@ use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\ShopController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\StoreLocationController;
+use App\Http\Controllers\WhatsAppClickController;
 use App\Http\Middleware\SetDisplayCurrency;
 use App\Http\Middleware\SetLocale;
 use App\Support\LegacyLinks;
@@ -30,6 +31,10 @@ Route::get('/', function () {
 Route::get('/admin-language/{locale}', AdminLocaleController::class)->name('admin.locale');
 
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+
+Route::post('/analytics/whatsapp', WhatsAppClickController::class)
+    ->middleware('throttle:30,1')
+    ->name('analytics.whatsapp');
 
 Route::post('/currency', CurrencyController::class)
     ->middleware('throttle:30,1')

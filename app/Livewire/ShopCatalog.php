@@ -3,10 +3,12 @@
 namespace App\Livewire;
 
 use App\Enums\Market;
+use App\Models\AnalyticsEvent;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductVariant;
+use App\Services\Analytics;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\View\View;
 use Livewire\Attributes\Locked;
@@ -42,6 +44,12 @@ class ShopCatalog extends Component
         if (! in_array($this->sort, self::SORTS, true)) {
             $this->sort = 'featured';
         }
+
+        if ($category) {
+            Analytics::track('select_category', ['category' => $category->translate('name', 'fr')]);
+        }
+
+        $this->trackSearch();
     }
 
     public function updated(string $property): void
@@ -49,6 +57,44 @@ class ShopCatalog extends Component
         if (in_array($property, ['search', 'brand', 'sort', 'inStockOnly'], true)) {
             $this->resetPage();
         }
+
+        if ($property === 'search') {
+            $this->trackSearch();
+        }
+    }
+
+    /**
+     * Records what shoppers search for, and the searches that found nothing (ideas for new stock or product names).
+     */
+    protected function trackSearch(): void
+    {
+        $term = mb_strtolower(trim($this->search));
+
+        if (mb_strlen($term) < 2) {
+            return;
+        }
+
+        $results = $this->filteredQuery()->count();
+        $previous = session('analytics.last_search');
+
+        // The search box updates as the shopper types: a longer or shorter version of the
+        // previous term a few seconds later is the same search, so only the final term counts.
+        $stillTyping = is_array($previous)
+            && now()->timestamp - $previous['at'] < 15
+            && (str_starts_with($term, $previous['term']) || str_starts_with($previous['term'], $term));
+
+        if ($stillTyping) {
+            AnalyticsEvent::query()->whereKey($previous['ids'])->delete();
+        }
+
+        $ids = [];
+        $ids[] = Analytics::trackAndReturnId('search', ['search_term' => $term, 'results' => $results]);
+
+        if ($results === 0) {
+            $ids[] = Analytics::trackAndReturnId('search_no_results', ['search_term' => $term]);
+        }
+
+        session(['analytics.last_search' => ['term' => $term, 'at' => now()->timestamp, 'ids' => array_filter($ids)]]);
     }
 
     public function clearFilters(): void

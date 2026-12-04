@@ -7,6 +7,7 @@ use App\Mail\NewQuoteRequestAlert;
 use App\Mail\QuoteRequestReceived;
 use App\Models\QuoteRequest;
 use App\Models\Setting;
+use App\Services\Analytics;
 use App\Services\Baskets\BasketLine;
 use App\Services\Baskets\QuoteBasket;
 use Illuminate\Support\Facades\DB;
@@ -49,6 +50,8 @@ class SubmitQuoteRequest
         $this->basket->clear();
 
         $quote->load('items');
+
+        Analytics::track('generate_lead', ['lead_type' => 'business_quote', 'items' => $quote->items->count()], nextPage: true);
 
         // The request is saved either way, so a mail outage must not fail the form.
         rescue(fn () => Mail::to($quote->email)->locale($quote->locale)->queue(new QuoteRequestReceived($quote)));

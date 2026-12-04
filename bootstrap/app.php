@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\RecordPageView;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -17,6 +18,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // PayGate and FedaPay post payment notifications from their own servers.
         $middleware->validateCsrfTokens(except: ['paygate/callback', 'fedapay/webhook']);
+
+        // Storefront page views for the admin Analytics page.
+        $middleware->web(append: [RecordPageView::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

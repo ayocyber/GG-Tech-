@@ -46,6 +46,27 @@
         <link rel="apple-touch-icon" href="{{ asset('images/gg-tech-logo.png') }}">
         @stack('structured-data')
 
+        @if ($googleAnalyticsId = config('services.google_analytics.measurement_id'))
+            {{-- Google Analytics 4. Server events arrive as Livewire "analytics" events or are printed before </body>. --}}
+            <script async src="https://www.googletagmanager.com/gtag/js?id={{ urlencode($googleAnalyticsId) }}"></script>
+            <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag() { dataLayer.push(arguments); }
+                gtag('js', new Date());
+                gtag('config', @js($googleAnalyticsId), { currency: 'XOF' });
+
+                if (! window.__ggtechAnalytics) {
+                    window.__ggtechAnalytics = true;
+                    document.addEventListener('livewire:init', () => {
+                        Livewire.on('analytics', (event) => {
+                            const data = Array.isArray(event) ? event[0] : event;
+                            gtag('event', data.name, data.params || {});
+                        });
+                    });
+                }
+            </script>
+        @endif
+
         @fonts
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         @livewireStyles
@@ -361,5 +382,34 @@
         <livewire:cart-sidebar />
 
         @livewireScripts
+
+        <script>
+            // Counts clicks on WhatsApp buttons for the admin Analytics page (page path only).
+            document.addEventListener('click', (event) => {
+                const link = event.target.closest('a[href^="https://wa.me/"]');
+
+                if (! link) {
+                    return;
+                }
+
+                const data = new FormData();
+                data.append('_token', @js(csrf_token()));
+                data.append('path', location.pathname);
+                data.append('source', link.dataset.whatsapp || (link.closest('[data-whatsapp-area]')?.dataset.whatsappArea) || 'link');
+                navigator.sendBeacon(@js(route('analytics.whatsapp')), data);
+
+                if (typeof gtag === 'function') {
+                    gtag('event', 'whatsapp_click', { page_path: location.pathname });
+                }
+            }, { capture: true });
+        </script>
+
+        @if (\App\Services\Analytics::googleEnabled() && ($analyticsEvents = \App\Services\Analytics::drain()))
+            <script>
+                @foreach ($analyticsEvents as $analyticsEvent)
+                    gtag('event', @js($analyticsEvent['name']), @js((object) $analyticsEvent['params']));
+                @endforeach
+            </script>
+        @endif
     </body>
 </html>

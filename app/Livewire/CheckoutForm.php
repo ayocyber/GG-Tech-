@@ -9,6 +9,8 @@ use App\Enums\PaymentProvider;
 use App\Http\Controllers\PaymentRetryController;
 use App\Models\DeliveryCountry;
 use App\Models\DeliveryZone;
+use App\Services\Analytics;
+use App\Services\Baskets\BasketLine;
 use App\Services\Baskets\Cart;
 use App\Services\Currency\DisplayCurrency;
 use App\Services\Delivery\InternationalDeliveryPricing;
@@ -70,6 +72,23 @@ class CheckoutForm extends Component
         $this->fulfilment = FulfilmentMethod::Pickup->value;
         $this->pickup_shop = ShopLocation::listed()->first()?->shop->value ?? '';
         $this->payment_option = $this->onlinePaymentsEnabled ? self::PayOnline : self::PayLater;
+
+        $cart = app(Cart::class);
+        $lines = $cart->lines(Market::current());
+
+        Analytics::track('begin_checkout', [
+            'currency' => 'XOF',
+            'value' => $cart->subtotal($lines),
+            'items' => $lines->map(fn (BasketLine $line) => Analytics::item($line->variant, $line->quantity))->values()->all(),
+        ]);
+    }
+
+    /**
+     * Records how shoppers choose to receive their order: pickup, delivery in Togo or abroad.
+     */
+    public function updatedFulfilment(string $method): void
+    {
+        Analytics::track('select_fulfilment', ['method' => $method]);
     }
 
     /**
@@ -232,7 +251,31 @@ class CheckoutForm extends Component
             return;
         }
 
+        $order->loadMissing('items');
+
+        Analytics::track('purchase', [
+            'transaction_id' => $order->number,
+            'currency' => 'XOF',
+            'value' => $order->total,
+            'shipping' => (int) ($order->delivery_fee ?? 0),
+            'payment_type' => $order->paysOnline() ? 'online' : ($order->fulfilment === FulfilmentMethod::Pickup ? 'at_pickup' : 'after_confirmation'),
+            'fulfilment' => $order->fulfilment->value,
+            'country' => $order->delivery_country ?? 'TG',
+            'items' => $order->items->map(fn ($item) => [
+                'item_name' => $item->product_name,
+                'item_variant' => $item->variant_label,
+                'price' => $item->unit_price,
+                'quantity' => $item->quantity,
+            ])->all(),
+        ], nextPage: true);
+
         if ($order->paysOnline()) {
+            Analytics::track('payment_attempted', [
+                'transaction_id' => $order->number,
+                'payment_type' => $this->paymentProvider->value,
+                'value' => $order->total,
+            ], nextPage: true);
+
             $this->redirect(PaymentRetryController::paymentPageFor($order, $gateways));
 
             return;

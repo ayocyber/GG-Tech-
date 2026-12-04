@@ -6,6 +6,7 @@ use App\Enums\PaymentStatus;
 use App\Mail\PaymentConfirmed;
 use App\Mail\PaymentReceivedAlert;
 use App\Models\Order;
+use App\Services\Analytics;
 use App\Services\Payments\PaymentGatewayException;
 use App\Services\Payments\PaymentGateways;
 use Illuminate\Support\Facades\Log;
@@ -63,6 +64,13 @@ class SyncOrderPayment
         $order->refresh()->load(['items', 'deliveryZone']);
 
         if ($markedPaid === 1) {
+            // Often reached from the gateway's webhook, with no shopper browser: admin Analytics only.
+            Analytics::record('payment_successful', [
+                'transaction_id' => $order->number,
+                'payment_type' => $order->payment_gateway,
+                'value' => $order->total,
+            ]);
+
             // The payment is recorded either way, so a mail outage must not fail it.
             rescue(fn () => Mail::to($order->email)->locale($order->locale)->queue(new PaymentConfirmed($order)));
             rescue(fn () => Mail::to(config('store.payments_email'))->queue(new PaymentReceivedAlert($order)));

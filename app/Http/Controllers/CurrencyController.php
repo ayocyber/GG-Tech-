@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Analytics;
 use App\Services\Currency\DisplayCurrency;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,6 +21,7 @@ class CurrencyController extends Controller
         ]);
 
         $currency->choose($validated['currency']);
+        Analytics::track('select_currency', ['currency' => $validated['currency']], nextPage: true);
 
         Cookie::queue(DisplayCurrency::CookieName, $validated['currency'], 60 * 24 * 365);
 

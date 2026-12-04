@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Market;
 use App\Enums\ProductStatus;
 use App\Models\Product;
+use App\Services\Analytics;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\View\View;
 
@@ -19,6 +21,14 @@ class ProductController extends Controller
             'variants',
             'images' => fn (Builder $query) => $query->whereNotNull('processed_at'),
         ]);
+
+        if ($variant = $product->variants->first()) {
+            Analytics::track('view_item', [
+                'currency' => 'XOF',
+                'value' => (int) ($variant->priceFor(Market::current()) ?? 0),
+                'items' => [Analytics::item($variant->setRelation('product', $product))],
+            ]);
+        }
 
         return view('products.show', [
             'product' => $product,

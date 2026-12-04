@@ -2,6 +2,9 @@
 
 namespace App\Services\Baskets;
 
+use App\Enums\Market;
+use App\Models\ProductVariant;
+use App\Services\Analytics;
 use Illuminate\Support\Collection;
 
 class Cart extends SessionBasket
@@ -9,6 +12,34 @@ class Cart extends SessionBasket
     protected function sessionKey(): string
     {
         return 'cart';
+    }
+
+    public function add(ProductVariant $variant, int $quantity = 1): void
+    {
+        parent::add($variant, $quantity);
+
+        $quantity = max(1, $quantity);
+
+        Analytics::track('add_to_cart', [
+            'currency' => 'XOF',
+            'value' => (int) ($variant->priceFor(Market::current()) ?? 0) * $quantity,
+            'items' => [Analytics::item($variant, $quantity)],
+        ]);
+    }
+
+    public function remove(int $variantId): void
+    {
+        $quantity = $this->quantities()[$variantId] ?? null;
+
+        parent::remove($variantId);
+
+        if ($quantity !== null && ($variant = ProductVariant::query()->with('product.brand', 'product.category')->find($variantId))) {
+            Analytics::track('remove_from_cart', [
+                'currency' => 'XOF',
+                'value' => (int) ($variant->priceFor(Market::current()) ?? 0) * $quantity,
+                'items' => [Analytics::item($variant, $quantity)],
+            ]);
+        }
     }
 
     /**
