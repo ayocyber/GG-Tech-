@@ -185,7 +185,7 @@
     <div class="cover-top">
         <div class="badge">Handover · Project delivery</div>
         <h1 class="cover-title">GG-TECH Store<br>Website Documentation</h1>
-        <p class="cover-sub">What has been built and delivered: the online store, ordering and payments, the admin panel, search engine optimisation, hosting and what comes next.</p>
+        <p class="cover-sub">What has been built and delivered: the online store, ordering and payments, the admin panel, search engine optimisation, analytics, hosting and what comes next.</p>
     </div>
     <div class="cover-shot"><img src="img/f01-home.jpg" alt="The GG-TECH home page"></div>
     <div class="cover-meta">
@@ -214,10 +214,11 @@
         <li><span class="n">07</span><a href="#s7">Emails and notifications</a><span class="d">What is sent and when</span></li>
         <li><span class="n">08</span><a href="#s8">The admin panel</a><span class="d">What staff can manage</span></li>
         <li><span class="n">09</span><a href="#s9">Search engine optimisation</a><span class="d">Google, sharing, sitemap</span></li>
-        <li><span class="n">10</span><a href="#s10">Mobile experience</a><span class="d">Phones and tablets</span></li>
-        <li><span class="n">11</span><a href="#s11">Hosting, security and reliability</a><span class="d">Server, HTTPS, updates</span></li>
-        <li><span class="n">12</span><a href="#s12">Delivery timeline</a><span class="d">What was built when</span></li>
-        <li><span class="n">13</span><a href="#s13">Next steps for GG-TECH</a><span class="d">Content and settings to complete</span></li>
+        <li><span class="n">10</span><a href="#s10">Analytics</a><span class="d">Visitors, funnel, searches</span></li>
+        <li><span class="n">11</span><a href="#s11">Mobile experience</a><span class="d">Phones and tablets</span></li>
+        <li><span class="n">12</span><a href="#s12">Hosting, security and reliability</a><span class="d">Server, HTTPS, updates</span></li>
+        <li><span class="n">13</span><a href="#s13">Delivery timeline</a><span class="d">What was built when</span></li>
+        <li><span class="n">14</span><a href="#s14">Next steps for GG-TECH</a><span class="d">Content and settings to complete</span></li>
     </ol>
 </section>
 
@@ -244,6 +245,7 @@
         <li>An admin panel to manage orders, quotes, products, photos, delivery, exchange rates, payments and store details.</li>
         <li>Automatic emails for orders and payments, sent from <b>orders@ggtechstore.com</b>.</li>
         <li>Search engine optimisation for Google and link previews on WhatsApp and social media.</li>
+        <li>Built-in analytics in the admin: visitors, searches, shopping funnel, WhatsApp clicks and orders.</li>
         <li>Secure hosting with HTTPS, automatic certificate renewal and a safe update procedure.</li>
     </ul>
 
@@ -345,8 +347,8 @@
         <li>Payment keys are stored encrypted, and are entered in the admin under Settings &gt; Payments.</li>
     </ul>
     <div class="callout warn avoid-break">
-        <strong>International payments</strong>
-        International card payments depend on FedaPay activating them on the GG-TECH account. Once FedaPay activates them, they appear on the website automatically, with no change needed to the website.
+        <strong>Card payments from abroad</strong>
+        FedaPay accepts foreign cards once international payments are activated on the GG-TECH account, and then only Visa, up to 50,000 FCFA per payment and 500,000 FCFA per week. The checkout follows this automatically: orders abroad of 50,000 FCFA or less can be paid online, and larger orders switch to <b>Pay after confirmation</b>, with a note telling the customer how to pay by direct transfer. Orders in Togo are not affected. The limit is a single setting, so it can be changed in a minute if FedaPay raises it.
     </div>
 
     <h3>4.2 Pay at pickup, and pay after confirmation</h3>
@@ -426,6 +428,7 @@
             <li>Each staff member manages their own profile and password</li>
             <li>Orders: statuses, payment state, delivery fee, WhatsApp</li>
             <li>Quote requests and their follow-up</li>
+            <li>Analytics: visitors, searches, funnel and WhatsApp clicks</li>
         </ul></div>
         <div class="card"><h4>Catalogue</h4><ul>
             <li>Products in French and English, options and prices, stock</li>
@@ -469,17 +472,39 @@
 
 <!-- ============ 10 ============ -->
 <section id="s10" style="break-before:page">
-    <h2><span class="num">10</span>Mobile experience</h2>
+    <h2><span class="num">10</span>Analytics</h2>
+    <p class="section-lead">A built-in Analytics page in the admin shows what visitors do on the website, so GG-TECH can see what sells, what customers look for and where they come from.</p>
+    <figure>
+        <img src="img/22-analytics.jpg" alt="Analytics page in the admin">
+        <figcaption><b>Figure 8.</b> The top of Sales &gt; Analytics in the admin panel, shown with sample data.</figcaption>
+    </figure>
+    <ul class="tick">
+        <li><b>Visitors and page views</b> per day, for today, the last 7, 30 or 90 days, or any single day.</li>
+        <li><b>Shopping funnel</b>: product viewed, added to cart, checkout started, order placed.</li>
+        <li><b>Searches</b>, including <b>searches with no results</b>, to spot missing products or names customers use.</li>
+        <li><b>Most viewed products</b> and <b>most added to cart</b>.</li>
+        <li><b>Where visitors come from</b>: Google, Facebook, Instagram, WhatsApp and other websites.</li>
+        <li><b>WhatsApp clicks</b> and the pages they come from, plus business quote requests.</li>
+        <li><b>Orders</b> by value, delivery method and country, and online payments started and received.</li>
+    </ul>
+    <div class="callout info avoid-break">
+        <strong>Private, and ready for Google Analytics</strong>
+        No names, emails, phone numbers or addresses are recorded, and admin visits are not counted. The same events are sent to Google Analytics 4 as soon as a GA4 Measurement ID is added, with no other change to the website.
+    </div>
+</section>
+
+<section id="s11" style="break-before:page">
+    <h2><span class="num">11</span>Mobile experience</h2>
     <p class="section-lead">Most customers shop from their phone. Every page adapts to small screens.</p>
     <div class="phones">
-        <figure><img src="img/f09-mobile-home.jpg" alt="Home page on a phone"><figcaption><b>Figure 8.</b> Home page on a phone.</figcaption></figure>
-        <figure><img src="img/f10-mobile-product.jpg" alt="Product page on a phone"><figcaption><b>Figure 9.</b> Product page on a phone.</figcaption></figure>
+        <figure><img src="img/f09-mobile-home.jpg" alt="Home page on a phone"><figcaption><b>Figure 9.</b> Home page on a phone.</figcaption></figure>
+        <figure><img src="img/f10-mobile-product.jpg" alt="Product page on a phone"><figcaption><b>Figure 10.</b> Product page on a phone.</figcaption></figure>
     </div>
 </section>
 
 <!-- ============ 11 ============ -->
-<section id="s11" style="break-before:page">
-    <h2><span class="num">11</span>Hosting, security and reliability</h2>
+<section id="s12" style="break-before:page">
+    <h2><span class="num">12</span>Hosting, security and reliability</h2>
     <p class="section-lead">How the website runs, and what protects it.</p>
     <table>
         <tr><th style="width:30%">Area</th><th>What is in place</th></tr>
@@ -490,14 +515,14 @@
         <tr><td>Emails</td><td>Resend, from a verified ggtechstore.com address, sent by a background process that restarts automatically.</td></tr>
         <tr><td>Product photos</td><td>Stored outside the code, so they survive updates. The original of each photo is kept to rebuild the watermarked copies.</td></tr>
         <tr><td>Updates</td><td>A deploy script installs new versions without downtime, keeps the previous versions for quick rollback, and runs database changes safely.</td></tr>
-        <tr><td>Quality</td><td>274 automated tests check checkout, payments, currencies, the admin panel, photos and SEO before each update.</td></tr>
+        <tr><td>Quality</td><td>290 automated tests check checkout, payments, currencies, the admin panel, photos, SEO and analytics before each update.</td></tr>
         <tr><td>Source code</td><td>Kept in a private GitHub repository.</td></tr>
     </table>
 </section>
 
 <!-- ============ 12 ============ -->
-<section id="s12" style="break-before:page">
-    <h2><span class="num">12</span>Delivery timeline</h2>
+<section id="s13" style="break-before:page">
+    <h2><span class="num">13</span>Delivery timeline</h2>
     <p class="section-lead">Main stages of the project, in order.</p>
     <table>
         <tr><th style="width:14%">Stage</th><th>Delivered</th></tr>
@@ -511,12 +536,13 @@
         <tr><td>8</td><td>Prices in FCFA, EUR and USD; FedaPay online payments (mobile money and cards) as the default gateway.</td></tr>
         <tr><td>9</td><td>Live on ggtechstore.com with HTTPS; admin manual delivered.</td></tr>
         <tr><td>10</td><td>Product photos restored and watermarked, Resend emails, checkout with first and last name and international phone codes, naira, online payment switched on, SEO.</td></tr>
+        <tr><td>11</td><td>Pay at pickup only, flag picker at checkout, staff profiles and passwords, centred watermark, card limit for orders abroad, built-in analytics.</td></tr>
     </table>
 </section>
 
 <!-- ============ 13 ============ -->
-<section id="s13">
-    <h2 style="margin-top:20pt"><span class="num">13</span>Next steps for GG-TECH</h2>
+<section id="s14">
+    <h2 style="margin-top:20pt"><span class="num">14</span>Next steps for GG-TECH</h2>
     <p class="section-lead">The website is complete. These items are content and settings that only GG-TECH can provide.</p>
     <div class="grid-2">
         <div class="card">
@@ -551,6 +577,7 @@
             <ul class="check">
                 <li>Add the site to Google Search Console and submit the sitemap</li>
                 <li>Link the website from the Google Business Profile</li>
+                <li>Optional: create a Google Analytics 4 property and send its Measurement ID to ImpactDev</li>
             </ul>
         </div>
     </div>

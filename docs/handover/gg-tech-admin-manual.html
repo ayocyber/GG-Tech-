@@ -204,9 +204,10 @@
         <li><span class="n">08</span><a href="#s8">Exchange rates</a><span class="d">FCFA, EUR and USD prices</span></li>
         <li><span class="n">09</span><a href="#s9">Store settings</a><span class="d">Contacts, two shops, watermark</span></li>
         <li><span class="n">10</span><a href="#s10">Online payments (FedaPay)</a><span class="d">Keys, webhook, testing</span></li>
-        <li><span class="n">11</span><a href="#s11">Routines and checklists</a><span class="d">Daily, weekly, first week</span></li>
-        <li><span class="n">12</span><a href="#s12">Questions and troubleshooting</a><span class="d">Common situations</span></li>
-        <li><span class="n">13</span><a href="#s13">Support and technical reference</a><span class="d">For the developer or IT</span></li>
+        <li><span class="n">11</span><a href="#s11">Analytics</a><span class="d">Visitors, funnel, searches, WhatsApp</span></li>
+        <li><span class="n">12</span><a href="#s12">Routines and checklists</a><span class="d">Daily, weekly, first week</span></li>
+        <li><span class="n">13</span><a href="#s13">Questions and troubleshooting</a><span class="d">Common situations</span></li>
+        <li><span class="n">14</span><a href="#s14">Support and technical reference</a><span class="d">For the developer or IT</span></li>
     </ol>
 
     <div class="callout info" style="margin-top:18pt">
@@ -240,8 +241,9 @@
     <p>The menu on the left is grouped into three parts. Numbers next to an item show what needs attention.</p>
     <table>
         <tr><th style="width:24%">Group</th><th style="width:30%">Menu item</th><th>What it is for</th></tr>
-        <tr><td rowspan="2"><b>Sales</b> <span style="color:var(--muted)">(Ventes)</span></td><td>Orders</td><td>Customer orders. The red number is new orders still to confirm.</td></tr>
+        <tr><td rowspan="3"><b>Sales</b> <span style="color:var(--muted)">(Ventes)</span></td><td>Orders</td><td>Customer orders. The red number is new orders still to confirm.</td></tr>
         <tr><td>Quote Requests</td><td>Quote requests from companies and resellers. The number is new requests.</td></tr>
+        <tr><td>Analytics</td><td>What visitors do on the website: visits, searches, cart, orders and WhatsApp clicks.</td></tr>
         <tr><td rowspan="3"><b>Catalogue</b></td><td>Products</td><td>All products, prices, photos. The number is how many products are on the site.</td></tr>
         <tr><td>Categories</td><td>Shop sections such as Original toners, Printers, Networking.</td></tr>
         <tr><td>Brands</td><td>HP, Canon, Epson and so on.</td></tr>
@@ -624,12 +626,61 @@
         Turn off <span class="ui">Offer online payment at checkout</span>. Customers can still order and pay at pickup, or after your team confirms the order, while the problem is fixed. Past payments are not affected.
     </div>
     <p><b>Refunds</b> are made in the FedaPay dashboard, not in the GG-TECH admin. After refunding, set the order to <b>Cancelled</b>.</p>
+    <h3>10.3 Card payments from abroad</h3>
+    <p>FedaPay accepts foreign cards only up to <b>50,000 FCFA per payment</b> (Visa only, 500,000 FCFA per week), and only once international cards are activated on the GG-TECH FedaPay account. The website follows this limit automatically:</p>
+    <ul>
+        <li>For an order abroad of 50,000 FCFA or less, customers can pay online as usual.</li>
+        <li>Above 50,000 FCFA, online payment is greyed out at checkout and <b>Pay after confirmation</b> is selected, with a note explaining the steps to the customer.</li>
+        <li>Orders in Togo are not affected by this limit.</li>
+    </ul>
+    <h4>Handling an order paid after confirmation</h4>
+    <div class="steps">
+        <div class="step"><div>Open the order and click <span class="ui">Message the customer on WhatsApp</span>. Confirm the items, the delivery fee and the delivery time.</div></div>
+        <div class="step"><div>Send the GG-TECH <b>bank or mobile money details</b> and the exact total in FCFA.</div></div>
+        <div class="step"><div>When the money arrives, <span class="ui">Update</span> the order: set <b>Payment</b> to Bank transfer or Mobile Money, and the status to <span class="pill p-indigo">Confirmed</span>.</div></div>
+        <div class="step"><div>Ship the order, then mark it <span class="pill p-green">Delivered</span>.</div></div>
+    </div>
+    <p>If the limit changes, for example if FedaPay raises it, ask support: it is one setting and takes a minute.</p>
+
     <p><b>PayGate Global</b> (Flooz, T-Money) is available as a backup gateway. It needs its own API key and the callback address <code>https://ggtechstore.com/paygate/callback</code>.</p>
 </section>
 
 <!-- ============ 11 ============ -->
 <section id="s11" style="break-before:page">
-    <h2><span class="num">11</span>Routines and checklists</h2>
+    <h2><span class="num">11</span>Analytics</h2>
+    <p class="section-lead">Sales &gt; Analytics shows what visitors do on the website, so you can see what sells, what people look for, and where they come from.</p>
+    <figure>
+        <img src="img/22-analytics.jpg" alt="Analytics page">
+        <figcaption><b>Figure 19.</b> The top of the Analytics page, with sample data. Below it come the day-by-day table, the shopping funnel and the top lists.</figcaption>
+    </figure>
+    <h3>11.1 Choosing the period</h3>
+    <p>At the top right, choose <b>Today</b>, <b>Last 7 days</b>, <b>Last 30 days</b> or <b>Last 90 days</b>, or pick a single day with the date box. In the <b>Day by day</b> table, click a day to see it on its own. Days follow Lomé time.</p>
+    <h3>11.2 What each part means</h3>
+    <table>
+        <tr><th style="width:28%">Part</th><th>What it shows</th></tr>
+        <tr><td><b>Headline figures</b></td><td>Visitors (browsing sessions), page views, orders placed, their total value in FCFA, and WhatsApp clicks.</td></tr>
+        <tr><td><b>Discovery, Sales, Contact</b></td><td>How many times each action happened: product views, searches, items added to cart, checkouts started, orders, online payments, WhatsApp clicks and business quote requests.</td></tr>
+        <tr><td><b>Day by day</b></td><td>The same figures for each day of the period.</td></tr>
+        <tr><td><b>Shopping funnel</b></td><td>Of the visitors who viewed a product, how many added to cart, started checkout and placed an order. A big drop between two steps shows where customers give up.</td></tr>
+        <tr><td><b>Top searches</b></td><td>What customers type in the search box.</td></tr>
+        <tr><td><b>Searches with no results</b></td><td>Searches that found nothing: ideas for new stock, or words to add to product names (for example a model number customers use).</td></tr>
+        <tr><td><b>Most viewed / most added to cart</b></td><td>The products customers look at and want most.</td></tr>
+        <tr><td><b>Where visitors come from</b></td><td>Visits from Google, Facebook, Instagram, WhatsApp links and other websites.</td></tr>
+        <tr><td><b>Pages where WhatsApp was clicked</b></td><td>Where customers decide to contact you.</td></tr>
+        <tr><td><b>Orders by delivery method / by country</b></td><td>Pickup, delivery in Togo or abroad, and the countries orders go to.</td></tr>
+    </table>
+    <div class="callout info avoid-break">
+        <strong>Private by design</strong>
+        Analytics never records customers&#39; names, emails, phone numbers or addresses. The admin pages are not counted, so staff browsing does not inflate the figures.
+    </div>
+    <div class="callout ok avoid-break">
+        <strong>Google Analytics (optional)</strong>
+        The same events can also be sent to Google Analytics 4 for longer history and more reports. Create a GA4 property for ggtechstore.com and send its Measurement ID (starting with <code>G-</code>) to support. The Analytics page keeps working either way.
+    </div>
+</section>
+
+<section id="s12" style="break-before:page">
+    <h2><span class="num">12</span>Routines and checklists</h2>
     <p class="section-lead">Simple habits that keep the store accurate and customers happy.</p>
     <div class="tiles">
         <div class="tile"><b>Twice a day</b><span>Confirm every New order and reply to new quotes.</span></div>
@@ -656,6 +707,7 @@
                 <li>Some "Needs review" products checked</li>
                 <li>Cancelled online payments followed up</li>
                 <li>FedaPay balance matches "Paid online" orders</li>
+                <li>Analytics: check "Searches with no results"</li>
             </ul>
         </div>
     </div>
@@ -674,8 +726,8 @@
 </section>
 
 <!-- ============ 12 ============ -->
-<section id="s12" style="break-before:page">
-    <h2><span class="num">12</span>Questions and troubleshooting</h2>
+<section id="s13" style="break-before:page">
+    <h2><span class="num">13</span>Questions and troubleshooting</h2>
     <p class="section-lead">Quick answers to common situations.</p>
     <dl class="faq">
         <dt>A customer says they paid, but the order shows "Awaiting payment".</dt>
@@ -705,8 +757,8 @@
 </section>
 
 <!-- ============ 13 ============ -->
-<section id="s13" style="break-before:page">
-    <h2><span class="num">13</span>Support and technical reference</h2>
+<section id="s14" style="break-before:page">
+    <h2><span class="num">14</span>Support and technical reference</h2>
     <p class="section-lead">For the GG-TECH manager, the developer, or whoever looks after the website technically. No passwords or keys are written in this manual.</p>
 
     <h3>13.1 Getting help</h3>
